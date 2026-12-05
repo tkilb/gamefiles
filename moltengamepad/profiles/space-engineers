@@ -1,0 +1,55 @@
+# PROFILE: space-engineers
+# DEVICE: cyborg
+#################################
+
+###|   _   |   P   |   R   |   M   |   I   |       |   T   |       |       |
+###|===============================================================================
+#5#|       |   _   |   _   |   _   |   _   |       |       |
+#4#|       |   3   |   5   |   7   |   9   |       |       |
+#3#|   1   |   2   |   4   |   6   |   8   |   0   |   bs  |   =   |  lctr |  esc  
+#2#|       |  lctr | lshft |  spc  |   f   |       |       |
+#1#|       |  lalt |   _   |   _   |   _   |       |       |
+
+# Pinkie
+#################################
+cyborg.pe         = key(key_1)
+
+cyborg.p5         = nothing
+cyborg.p4         = key(key_3)
+cyborg.p3         = key(key_2)
+cyborg.p2         = key(key_leftctrl)
+cyborg.p1         = key(key_leftalt)
+
+# Ring
+#################################
+cyborg.r5         = nothing
+cyborg.r4         = key(key_5)
+cyborg.r3         = key(key_4)
+cyborg.r2         = key(key_leftshift)
+cyborg.r1         = nothing
+
+# Middle
+#################################
+cyborg.m5         = nothing
+cyborg.m4         = key(key_7)
+cyborg.m3         = key(key_6)
+cyborg.m2         = key(key_space)
+cyborg.m1         = nothing
+
+# Index
+#################################
+cyborg.i5         = nothing
+cyborg.i4         = key(key_9)
+cyborg.i3         = key(key_8)
+cyborg.i2         = key(key_f)
+cyborg.i1         = nothing
+
+cyborg.ie         = key(key_0)
+
+# Thumb
+#################################
+cyborg.t4         = key(key_backspace)
+cyborg.t3         = key(key_equal)
+cyborg.t2         = key(key_leftctrl)
+cyborg.t1         = key(key_esc)
+
