@@ -17,6 +17,7 @@ steam-apps:
   784080: mw5
   2000890: mw5
   275850: no-mans-sky
+  2168680: nuclear-option
   1144200: ready-or-not
   1799930: redout-2
   3241660: repo
@@ -25,3 +26,7 @@ steam-apps:
   244850: space-engineers
   2183900: space-marine-2
   1604030: v-rising
+
+profile-options:
+  nuclear-option:
+    - "mimic_joystick = true"

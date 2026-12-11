@@ -1,0 +1,213 @@
+# PROFILE: nuclear-option
+# DEVICES: vkb-right, orion2, tlcm
+# OUTPUT:  MoltenJoystick (mimic_joystick = true) + virtual keyboard key(...)
+# NOTE:    Axes are active with preserved directions/inversions.
+#          Replace <input> placeholders and uncomment lines as you assign them.
+#################################
+
+
+# =================================
+# 1. FLIGHT AXES
+# =================================
+
+# Roll Axis (VKB Gladiator EVO R X)
+vkb-right.abs_x        = abs_x
+
+# Pitch Axis (VKB Gladiator EVO R Y - inverted)
+vkb-right.abs_y        = abs_y-
+
+# Yaw Axis (Thrustmaster T-LCM combined pedals: ^ and % half-axes)
+tlcm.abs_x             = abs_rz^
+tlcm.abs_y             = abs_rz%
+# Stick twist (unused while pedals handle Yaw)
+#vkb-right.abs_z       = abs_rz
+
+# Throttle Axis (Winwing Orion 2 Right Throttle - inverted)
+orion2.thr_r           = abs_throttle-
+# Left throttle (unused / split-throttle spare)
+#orion2.thr_l          = abs_throttle
+
+# Brake Axis (one-way analog brake; default KB: B)
+#tlcm.abs_z            =
+#<input>               = key(key_b)
+
+# Custom Axis 1 - VTOL Nozzles / Tilt (default KB: Up / Down)
+# Routed via Orion 2 dial (abs_rudder) for analog control, or m_axis split to joystick buttons
+orion2.dial            = abs_rudder
+orion2.m_axis          = (btn_trigger_happy15, btn_trigger_happy16)
+#<input>               = key(key_up)
+#<input>               = key(key_down)
+
+# Axis Modifier (secondary axis shift; unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy1
+
+# Spare Orion 2 slider
+#orion2.slider         =
+
+
+# =================================
+# 2. WEAPONS & COUNTERMEASURES
+# =================================
+
+# Fire - Stage 1 (t1a): 50ms solo pulse via Space; Stage 2 (g__t1b): continuous hold/salvo via btn_trigger
+# (Separate outputs prevent Stage 1's 50ms release from cancelling Stage 2 while held)
+vkb-right.t1a          = pulse(key(key_space))
+vkb-right.g__t1b       = btn_trigger
+
+# Target Select (default KB: Enter)
+vkb-right.p1           = key(key_enter)
+
+# Target Cancel (default KB: Backspace)
+vkb-right.t2b          = key(key_backspace)
+
+# Next Weapon (default KB: Tab)
+vkb-right.hat1r         = key(key_tab)
+
+# Previous Weapon (unbound by default - bind in-game if used)
+vkb-right.hat1l         = key(key_p)
+
+# Open Weapon Wheel (unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy3
+
+# Link Guns (unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy4
+
+# Deploy Countermeasures - Flares / Jammer (default KB: X)
+vkb-right.th2          = key(key_x)
+
+# Next Countermeasure - Switch Flare / ECM (default KB: V)
+vkb-right.i1           = key(key_v)
+
+# Toggle Turret Control (unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy5
+
+
+# =================================
+# 3. AIRCRAFT SYSTEMS
+# =================================
+
+# Activate Brake
+orion2.t2_down         = key(key_b)
+orion2.t3_forward      = key(key_b)
+
+# Throttle Down
+orion2.t2_push         = key(key_leftctrl)
+
+# Toggle Landing Gear (default KB: G)
+orion2.t3_back         = key(key_g)
+
+# Toggle Flight Assist - Auto-Hover / Stability (default KB: F)
+#<input>               = key(key_f)
+
+# Toggle Radar (default KB: R)
+#<input>               = key(key_r)
+
+# Toggle Night Vision (default KB: N)
+#<input>               = key(key_n)
+
+# Toggle Navigation Lights (unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy6
+
+# Toggle Engine (unbound by default - bind in-game if used)
+orion2.eng_dis         = btn_trigger_happy7
+
+# Eject (default KB: Ctrl+E - use a virtual btn_* bound in-game, or chord)
+orion2.jett            = btn_trigger_happy8
+
+
+# =================================
+# 4. CAMERA, VIEW & TACTICAL MAP
+# =================================
+
+# Pan / Tilt View Axes (VKB Gladiator EVO R A1 analog ministick - red LED on)
+vkb-right.abs_rx       = abs_rx
+vkb-right.abs_ry       = -abs_ry
+
+# POV Hat 0 (VKB Gladiator EVO R - e.g. Pan/Tilt View or Radial Menu)
+vkb-right.abs_hat0x    = abs_hat0x
+vkb-right.abs_hat0y    = abs_hat0y
+
+# Toggle Tactical Map (default KB: M)
+#<input>               = key(key_m)
+
+# Switch View (default KB: L)
+#<input>               = key(key_l)
+
+# Center View (default KB: Numpad 5)
+vkb-right.hat1c        = key(key_kp5)
+
+# Free Look (unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy9
+
+# Digital Tilt View Up / Down (default KB: Numpad 8 / Numpad 2)
+#<input>               = key(key_kp8)
+#<input>               = key(key_kp2)
+
+# Digital Pan View Right / Left (default KB: Numpad 6 / Numpad 4)
+#<input>               = key(key_kp6)
+#<input>               = key(key_kp4)
+
+# Zoom View In / Out (default: Mouse Wheel)
+#<input>               = mouse(rel_wheel)
+#<input>               = mouse(rel_wheel-)
+
+# Field of View Increase / Decrease (default KB: PageUp / PageDown)
+#<input>               = key(key_pageup)
+#<input>               = key(key_pagedown)
+
+# Camera Jump / Jump Map (default: Mouse Button 5)
+#<input>               = btn_trigger_happy10
+
+# Open Radial Menu (unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy11
+
+# Look At Target / Cycle Look At (unbound by default - bind in-game if used)
+#<input>               = btn_trigger_happy12
+
+# Look At Enemy Aircraft / Spectate Next (unbound by default)
+#<input>               = btn_trigger_happy13
+
+# Jump to Enemy Aircraft / Change Spectate Faction (unbound by default)
+#<input>               = btn_trigger_happy14
+
+
+# =================================
+# 5. SESSION & UTILITY (OPTIONAL)
+# =================================
+
+# Pause (default KB: Esc)
+#<input>               = key(key_esc)
+
+# Toggle Slow Motion (default KB: Comma)
+#<input>               = key(key_comma)
+
+# Open Chat (default KB: T)
+#<input>               = key(key_t)
+
+
+# =================================
+# DEVICE INPUT REFERENCE
+# =================================
+# VKB Gladiator EVO R (vkb-right):
+#   Triggers: t1a, t1b, t2a, t2b
+#   Sides:    i1, p1
+#   Thumbs:   th1, th2
+#   Hat 1:    hat1u, hat1r, hat1d, hat1l, hat1c
+#   Hat 2:    hat2u, hat2r, hat2d, hat2l
+#   Base:     f1, f2, f3
+#
+# Winwing Orion 2 + F-18 Handle (orion2):
+#   Pinkie:   p1_forward, p1_center, p1_back, p2
+#   Ring/Idx: r, i_push
+#   Thumb 1:  t1_up, t1_forward, t1_down, t1_back, t1_push
+#   Thumb 2:  t2_up, t2_forward, t2_down, t2_back, t2_push
+#   Thumb 3:  t3_forward, t3_center, t3_back
+#   Thumb 4:  t4
+#   Base:     ldg_gear_up, ldg_gear_down, flap_up, flap_center, flap_down,
+#             hook_up, hook_down, park_brk_up, park_brk_down,
+#             a_a, a_g, center_red, jett, eng_dis,
+#             master_safe_up, master_safe_center, master_safe_down,
+#             roll_up/center/down, pitch_up/center/down,
+#             hdg_minus/plus/push, crs_minus/plus/push,
+#             panel_lts_minus/plus/push, hmd_minus/plus/push,
+#             launch_bar_up/down, wing_fold_fold/hold/spread/push
