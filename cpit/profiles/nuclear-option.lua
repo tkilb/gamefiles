@@ -1,130 +1,139 @@
 -- PROFILE: nuclear-option (Steam App ID: 2168680)
 -- DEVICES: vkb_right, orion2, tlcm
 -- OUTPUT:  CPit V-Joystick + CPit V-Keyboard
--- Steam Launch Options: cpit launch -- %command%
+-- Steam Launch Options: PULSE_SINK=stereo_upmix $HOME/bin/cpit launch -- %command%
 
 return {
-  steam_app_id = 2168680,
-  virtual_devices = {
-    joystick = true,
-    gamepad  = false,
-    keyboard = true,
-    mouse    = false,
-  },
-  mappings = {
-    vkb_right = {
-      -- Flight Axes: Roll (X) & Pitch (Y inverted)
-      x = axis_to_axis({ out = joy_axis("ABS_X") }),
-      y = axis_to_axis({ out = joy_axis("ABS_Y"), invert = true }),
+	steam_app_id = 2168680,
+	virtual_devices = {
+		joystick = true,
+		gamepad = false,
+		keyboard = true,
+		mouse = false,
+	},
 
-      -- Weapons: Stage 1 (50ms pulse Space) & Stage 2 (continuous hold joy_btn 1)
-      t1a   = pulse({ out = key("KEY_SPACE"), duration_ms = 50 }),
-      t1b   = btn_to_btn(joy_btn(1)),
-      p1    = btn_to_btn(key("KEY_ENTER")),     -- Target Select
-      t2b   = btn_to_btn(key("KEY_BACKSPACE")), -- Target Cancel
-      hat1r = btn_to_btn(key("KEY_TAB")),       -- Next Weapon
-      hat1l = btn_to_btn(key("KEY_P")),         -- Previous Weapon
+	actions = {
+		-- =================================
+		-- 1. FLIGHT AXES
+		-- =================================
+		action("Roll", {
+			from = "vkb_right.x",
+			to = axis_to_axis({ out = joy_axis("ABS_X") }),
+		}),
+		action("Pitch", {
+			from = "vkb_right.y",
+			to = axis_to_axis({ out = joy_axis("ABS_Y"), invert = true }),
+		}),
+		action("Yaw Rudder", {
+			neg = "tlcm.left",
+			pos = "tlcm.right",
+			to = combined_axis({ out = joy_axis("ABS_RZ"), invert = true, deadzone = 0.02 }),
+		}),
+		action("Throttle", {
+			from = "orion2.thr_r",
+			to = axis_to_axis({
+				out = joy_axis("ABS_THROTTLE"),
+				invert = true,
+				points = { { -1.0, -1.0 }, { -0.992, -1.0 }, { 1.0, 1.0 } }, -- 0.4% idle snap
+			}),
+		}),
+		action("Analog Wheel Brake", { to = key("KEY_B"), note = "tlcm.brake" }),
 
-      -- Camera & View
-      rx    = axis_to_axis({ out = joy_axis("ABS_RX") }),
-      ry    = axis_to_axis({ out = joy_axis("ABS_RY"), invert = true }),
-      hat0x = axis_to_axis({ out = joy_axis("ABS_HAT0X"), out_min = -1, out_max = 1 }),
-      hat0y = axis_to_axis({ out = joy_axis("ABS_HAT0Y"), out_min = -1, out_max = 1 }),
-      hat0c = btn_to_btn(key("KEY_KP5")), -- Center View
-    },
+		-- VTOL Nozzles (Master Safe switches 90 deg hover detent between 110 deg & 120 deg)
+		action("VTOL 110 Mode", { from = "orion2.master_safe_up", to = shift("vtol_110") }),
+		action("VTOL 120 Mode", { from = "orion2.master_safe_down", to = shift("vtol_120") }),
+		action("VTOL Nozzles (Default 110 deg)", {
+			from = "orion2.dial",
+			to = axis_to_axis({
+				out = joy_axis("ABS_RUDDER"),
+				points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
+			}),
+		}),
+		action("VTOL Nozzles (110 deg Layer)", {
+			layer = "vtol_110",
+			from = "orion2.dial",
+			to = axis_to_axis({
+				out = joy_axis("ABS_RUDDER"),
+				points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
+			}),
+		}),
+		action("VTOL Nozzles (120 deg Layer)", {
+			layer = "vtol_120",
+			from = "orion2.dial",
+			to = axis_to_axis({
+				out = joy_axis("ABS_RUDDER"),
+				points = { { -1.0, 1.0 }, { 0.0, 0.325 }, { 1.0, 0.0 } },
+			}),
+		}),
+		action("VTOL Nozzles Digital Step", {
+			from = "orion2.m_axis",
+			to = {
+				axis_to_btn({ threshold = 0.5, direction = "negative", out = joy_btn("BTN_TRIGGER_HAPPY15") }),
+				axis_to_btn({ threshold = 0.5, direction = "positive", out = joy_btn("BTN_TRIGGER_HAPPY16") }),
+			},
+		}),
+		action("Axis Modifier", { to = joy_btn("BTN_TRIGGER_HAPPY1") }),
 
-    orion2 = {
-      -- Right Throttle (inverted, 0.4% bottom deadzone so idle snaps cleanly to -1.0)
-      thr_r = axis_to_axis({
-        out = joy_axis("ABS_THROTTLE"),
-        invert = true,
-        points = { { -1.0, -1.0 }, { -0.992, -1.0 }, { 1.0, 1.0 } },
-      }),
+		-- =================================
+		-- 2. WEAPONS & COUNTERMEASURES
+		-- =================================
+		action("Fire Single (Stage 1)", {
+			from = "vkb_right.t1a",
+			to = pulse({ out = key("KEY_SPACE"), duration_ms = 50 }),
+		}),
+		action("Fire Salvo (Stage 2)", { from = "vkb_right.t1b", to = joy_btn(1) }),
+		action("Target Select", { from = "vkb_right.p1", to = key("KEY_ENTER") }),
+		action("Target Cancel", { from = "vkb_right.t2b", to = key("KEY_BACKSPACE") }),
+		action("Next Weapon", { from = "vkb_right.hat1r", to = key("KEY_TAB") }),
+		action("Previous Weapon", { from = "vkb_right.hat1l", to = key("KEY_P") }),
+		action("Open Weapon Wheel", { to = joy_btn("BTN_TRIGGER_HAPPY3") }),
+		action("Link Guns", { to = joy_btn("BTN_TRIGGER_HAPPY4") }),
+		action("Deploy Countermeasures", { from = "orion2.t2_push", to = key("KEY_X") }),
+		action("Next Countermeasure", { from = "orion2.t2_up", to = key("KEY_V") }),
+		action("Toggle Turret Control", { to = joy_btn("BTN_TRIGGER_HAPPY5") }),
 
-      -- VTOL Nozzles / Tilt (matches molten-gamepad axis_curve_switch(abs_rudder, 1.0, 0.264, 0.325, 0.0)):
-      --   Base / Master Safe UP   -> 110 deg VTOL (x=-1 -> 1.0, center detent x=0 -> 0.264, x=1 -> 0.0)
-      --   Master Safe DOWN        -> 120 deg VTOL (x=-1 -> 1.0, center detent x=0 -> 0.325, x=1 -> 0.0)
-      master_safe_up   = shift("vtol_110"),
-      master_safe_down = shift("vtol_120"),
-      dial             = axis_to_axis({
-        out = joy_axis("ABS_RUDDER"),
-        points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
-      }),
+		-- =================================
+		-- 3. AIRCRAFT SYSTEMS
+		-- =================================
+		action("Activate Brake", { from = { "orion2.t2_down", "orion2.t3_forward" }, to = key("KEY_B") }),
+		action("Toggle Landing Gear", { from = "orion2.t3_back", to = key("KEY_G") }),
+		action("Toggle Flight Assist", { to = key("KEY_F") }),
+		action("Toggle Radar", { to = key("KEY_R") }),
+		action("Toggle Night Vision", { to = key("KEY_N") }),
+		action("Toggle Navigation Lights", { to = joy_btn("BTN_TRIGGER_HAPPY6") }),
+		action("Toggle Engine", { from = "orion2.eng_dis", to = joy_btn("BTN_TRIGGER_HAPPY7") }),
+		action("Eject", { from = "orion2.jett", to = joy_btn("BTN_TRIGGER_HAPPY8") }),
 
-      -- Middle finger axis -> dual digital buttons
-      m_axis = {
-        axis_to_btn({ threshold = 0.5, direction = "negative", out = joy_btn("BTN_TRIGGER_HAPPY15") }),
-        axis_to_btn({ threshold = 0.5, direction = "positive", out = joy_btn("BTN_TRIGGER_HAPPY16") }),
-      },
+		-- =================================
+		-- 4. CAMERA, VIEW & TACTICAL MAP
+		-- =================================
+		action("Pan View", { from = "vkb_right.rx", to = axis_to_axis({ out = joy_axis("ABS_RX") }) }),
+		action("Tilt View", { from = "vkb_right.ry", to = axis_to_axis({ out = joy_axis("ABS_RY"), invert = true }) }),
+		action(
+			"POV Hat X",
+			{ from = "vkb_right.hat0x", to = axis_to_axis({ out = joy_axis("ABS_HAT0X"), out_min = -1, out_max = 1 }) }
+		),
+		action(
+			"POV Hat Y",
+			{ from = "vkb_right.hat0y", to = axis_to_axis({ out = joy_axis("ABS_HAT0Y"), out_min = -1, out_max = 1 }) }
+		),
+		action("Center View", { from = "vkb_right.hat0c", to = key("KEY_KP5") }),
+		action("Toggle Tactical Map", { to = key("KEY_M") }),
+		action("Switch View", { to = key("KEY_L") }),
+		action("Free Look", { to = joy_btn("BTN_TRIGGER_HAPPY9") }),
+		action("FOV Increase", { to = key("KEY_PAGEUP") }),
+		action("FOV Decrease", { to = key("KEY_PAGEDOWN") }),
+		action("Camera Jump / Jump Map", { to = joy_btn("BTN_TRIGGER_HAPPY10") }),
+		action("Open Radial Menu", { to = joy_btn("BTN_TRIGGER_HAPPY11") }),
+		action("Look At Target", { to = joy_btn("BTN_TRIGGER_HAPPY12") }),
+		action("Look At Enemy Aircraft", { to = joy_btn("BTN_TRIGGER_HAPPY13") }),
+		action("Jump to Enemy Aircraft", { to = joy_btn("BTN_TRIGGER_HAPPY14") }),
 
-      -- Countermeasures
-      t2_push = btn_to_btn(key("KEY_X")), -- Deploy Countermeasures (Flares / Jammer)
-      t2_up   = btn_to_btn(key("KEY_V")), -- Next Countermeasure
-
-      -- Aircraft Systems
-      t2_down    = btn_to_btn(key("KEY_B")),                -- Activate Brake
-      t3_forward = btn_to_btn(key("KEY_B")),                -- Activate Brake
-      t3_back    = btn_to_btn(key("KEY_G")),                -- Toggle Landing Gear
-      eng_dis    = btn_to_btn(joy_btn("BTN_TRIGGER_HAPPY7")), -- Toggle Engine
-      jett       = btn_to_btn(joy_btn("BTN_TRIGGER_HAPPY8")), -- Eject
-    },
-
-    tlcm = {
-      -- Dual-pedal combined rudder (inverted to match Nuclear Option yaw direction)
-      combined_axis({
-        neg = "left",
-        pos = "right",
-        out = joy_axis("ABS_RZ"),
-        invert = true,
-        deadzone = 0.02,
-      }),
-      brake = todo("Analog Brake Axis", { out = key("KEY_B") }),
-    },
-  },
-
-  layers = {
-    -- Master Safe UP -> 110 deg VTOL (center detent 90 deg = 0.264)
-    vtol_110 = {
-      orion2 = {
-        dial = axis_to_axis({
-          out = joy_axis("ABS_RUDDER"),
-          points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
-        }),
-      },
-    },
-    -- Master Safe DOWN -> 120 deg VTOL (center detent 90 deg = 0.325)
-    vtol_120 = {
-      orion2 = {
-        dial = axis_to_axis({
-          out = joy_axis("ABS_RUDDER"),
-          points = { { -1.0, 1.0 }, { 0.0, 0.325 }, { 1.0, 0.0 } },
-        }),
-      },
-    },
-  },
-
-  -- Action inventory from moltengamepad/profiles/nuclear-option (run `cpit todo nuclear-option`)
-  unmapped = {
-    todo("Axis Modifier", { out = joy_btn("BTN_TRIGGER_HAPPY1") }),
-    todo("Open Weapon Wheel", { out = joy_btn("BTN_TRIGGER_HAPPY3") }),
-    todo("Link Guns", { out = joy_btn("BTN_TRIGGER_HAPPY4") }),
-    todo("Toggle Turret Control", { out = joy_btn("BTN_TRIGGER_HAPPY5") }),
-    todo("Toggle Flight Assist", { out = key("KEY_F") }),
-    todo("Toggle Radar", { out = key("KEY_R") }),
-    todo("Toggle Night Vision", { out = key("KEY_N") }),
-    todo("Toggle Navigation Lights", { out = joy_btn("BTN_TRIGGER_HAPPY6") }),
-    todo("Toggle Tactical Map", { out = key("KEY_M") }),
-    todo("Switch View", { out = key("KEY_L") }),
-    todo("Free Look", { out = joy_btn("BTN_TRIGGER_HAPPY9") }),
-    todo("FOV Increase", { out = key("KEY_PAGEUP") }),
-    todo("FOV Decrease", { out = key("KEY_PAGEDOWN") }),
-    todo("Camera Jump / Jump Map", { out = joy_btn("BTN_TRIGGER_HAPPY10") }),
-    todo("Open Radial Menu", { out = joy_btn("BTN_TRIGGER_HAPPY11") }),
-    todo("Look At Target", { out = joy_btn("BTN_TRIGGER_HAPPY12") }),
-    todo("Look At Enemy Aircraft", { out = joy_btn("BTN_TRIGGER_HAPPY13") }),
-    todo("Jump to Enemy Aircraft", { out = joy_btn("BTN_TRIGGER_HAPPY14") }),
-    todo("Pause", { out = key("KEY_ESC") }),
-    todo("Toggle Slow Motion", { out = key("KEY_COMMA") }),
-    todo("Open Chat", { out = key("KEY_T") }),
-  },
+		-- =================================
+		-- 5. SESSION & UTILITY
+		-- =================================
+		action("Pause", { to = key("KEY_ESC") }),
+		action("Toggle Slow Motion", { to = key("KEY_COMMA") }),
+		action("Open Chat", { to = key("KEY_T") }),
+	},
 }
