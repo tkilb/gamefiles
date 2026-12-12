@@ -1,0 +1,74 @@
+# PROFILE: everspace (Steam App ID: 396750)
+# DEVICES: tlcm, vkb_right, vkb_left
+# OUTPUT:  CPit V-Gamepad + CPit V-Keyboard
+
+steam_app_id: 396750
+virtual_devices:
+  keyboard: true
+  mouse: false
+  joystick: false
+  gamepad: true
+
+maps:
+  # =================================
+  # 1. PEDALS (tlcm)
+  # =================================
+  - name: Left Stick Click (Pedal)
+    from: tlcm.right
+    to: { pedal_to_btn: { threshold: 0.5, out: gamepad_btn:L3 } }
+
+  - name: Throttle / Left Stick Y
+    neg: tlcm.left
+    pos: tlcm.brake
+    to:
+      combined_axis: { out: gamepad_axis:ABS_Y }
+
+  # =================================
+  # 2. RIGHT STICK (vkb_right)
+  # =================================
+  - name: Right Stick X
+    from: vkb_right.x
+    to: { axis_to_axis: { out: gamepad_axis:ABS_RX } }
+
+  - name: Right Stick Y
+    from: vkb_right.y
+    to: { axis_to_axis: { out: gamepad_axis:ABS_RY } }
+
+  - name: Left Stick X (Twist)
+    from: vkb_right.twist
+    to: { axis_to_axis: { out: gamepad_axis:ABS_X } }
+
+  - name: Right Trigger (RT)
+    from: vkb_right.t1a
+    to: { btn_to_axis: { out: gamepad_axis:ABS_RZ, pressed: 255, released: 0 } }
+
+  - name: Left Trigger (LT)
+    from: vkb_right.t2b
+    to: { btn_to_axis: { out: gamepad_axis:ABS_Z, pressed: 255, released: 0 } }
+
+  - { from: vkb_right.th1, to: gamepad_btn:RB }
+  - { from: vkb_right.p1, to: key:KEY_J }
+  - { from: vkb_right.i1, to: gamepad_btn:A }
+  - { from: vkb_right.hat1r, to: gamepad_btn:SELECT }
+  - { from: vkb_right.hat1l, to: gamepad_btn:LB }
+
+  # =================================
+  # 3. LEFT STICK (vkb_left)
+  # =================================
+  - name: D-Pad X
+    from: vkb_left.x
+    to: { axis_to_axis: { out: gamepad_axis:ABS_HAT0X, out_min: -1, out_max: 1, invert: true } }
+
+  - name: D-Pad Y
+    from: vkb_left.y
+    to: { axis_to_axis: { out: gamepad_axis:ABS_HAT0Y, out_min: -1, out_max: 1 } }
+
+  - { from: vkb_left.t1a, to: gamepad_btn:R3 }
+  - { from: vkb_left.t2b, to: key:KEY_Y }
+  - { from: vkb_left.th1, to: gamepad_btn:X }
+  - { from: vkb_left.th2, to: gamepad_btn:B }
+  - { from: vkb_left.i1, to: key:KEY_ESC }
+  - { from: vkb_left.p1, to: key:KEY_K }
+  - { from: vkb_left.hat1r, to: gamepad_btn:START }
+  - { from: vkb_left.hat1d, to: gamepad_btn:Y }
+  - { from: vkb_left.hat1c, to: key:KEY_TAB }

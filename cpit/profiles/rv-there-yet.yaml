@@ -1,0 +1,54 @@
+# PROFILE: rv-there-yet
+# DEVICE: cyborg
+#
+#   |   _   |   P   |   R   |   M   |   I   |       |   T   |       |       |
+#   |===============================================================================
+# 5 |       |   u   |   i   |   o   |   p   |       |       |
+# 4 |       |   q   |   y   |   t   |   5   |       |       |
+# 3 |   0   |   1   |   2   |   3   |   4   |   r   |   bs  |   =   |  tab  |  esc
+# 2 |       |  lctr | lshft |  spc  |   e   |       |       |
+# 1 |       |  lalt |   z   |   x   |   m   |       |       |
+
+steam_app_id: 3949040
+virtual_devices:
+  keyboard: true
+  mouse: false
+  joystick: false
+  gamepad: false
+
+maps:
+  # Pinkie
+  - { from: cyborg.pe, to: key:KEY_0 }
+  - { from: cyborg.p5, to: key:KEY_U }
+  - { from: cyborg.p4, to: key:KEY_Q }
+  - { from: cyborg.p3, to: key:KEY_1 }
+  - { from: cyborg.p2, to: key:KEY_LEFTCTRL }
+  - { from: cyborg.p1, to: key:KEY_LEFTALT }
+
+  # Ring
+  - { from: cyborg.r5, to: key:KEY_I }
+  - { from: cyborg.r4, to: key:KEY_Y }
+  - { from: cyborg.r3, to: key:KEY_2 }
+  - { from: cyborg.r2, to: key:KEY_LEFTSHIFT }
+  - { from: cyborg.r1, to: key:KEY_Z }
+
+  # Middle
+  - { from: cyborg.m5, to: key:KEY_O }
+  - { from: cyborg.m4, to: key:KEY_T }
+  - { from: cyborg.m3, to: key:KEY_3 }
+  - { from: cyborg.m2, to: key:KEY_SPACE }
+  - { from: cyborg.m1, to: key:KEY_X }
+
+  # Index
+  - { from: cyborg.i5, to: key:KEY_P }
+  - { from: cyborg.i4, to: key:KEY_5 }
+  - { from: cyborg.i3, to: key:KEY_4 }
+  - { from: cyborg.i2, to: key:KEY_E }
+  - { from: cyborg.i1, to: key:KEY_M }
+  - { from: cyborg.ie, to: key:KEY_R }
+
+  # Thumb
+  - { from: cyborg.t4, to: key:KEY_BACKSPACE }
+  - { from: cyborg.t3, to: key:KEY_EQUAL }
+  - { from: cyborg.t2, to: key:KEY_TAB }
+  - { from: cyborg.t1, to: key:KEY_ESC }

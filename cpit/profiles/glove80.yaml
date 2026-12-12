@@ -1,0 +1,73 @@
+# PROFILE: glove80
+# DEVICE: glove80 (left)
+#
+#   |  PE   |   P   |   R   |   M   |   I   |  IE   |       |  T1   |  T2   |  T3   |
+#   |==================================================================================
+# 6 |  f1   |  f2   |  f3   |  f4   |  f5   |       |       |       |       |       |
+# 5 |  =    |   1   |   2   |   3   |   4   |   5   |       |       |       |       |
+# 4 |  tab  |   q   |   w   |   e   |   r   |   t   |       |       |       |       |
+# 3 |  esc  |   a   |   s   |   d   |   f   |   g   |       |       |       |       |
+# 2 |   `   |   z   |   x   |   c   |   v   |   b   |       | lshft | lctrl |  spc  |
+# 1 | magic | home  |  end  | left  | right |       |       |  bs   |  del  | lalt  |
+
+virtual_devices:
+  keyboard: true
+  mouse: false
+  joystick: false
+  gamepad: false
+
+maps:
+  # Pinkie Extra (Outer Column)
+  - { from: glove80.pe2, to: key:KEY_GRAVE }
+  - { from: glove80.pe3, to: key:KEY_ESC }
+  - { from: glove80.pe4, to: key:KEY_TAB }
+  - { from: glove80.pe5, to: key:KEY_EQUAL }
+  - { from: glove80.pe6, to: key:KEY_F1 }
+
+  # Pinkie Column
+  - { from: glove80.p1, to: key:KEY_HOME }
+  - { from: glove80.p2, to: key:KEY_Z }
+  - { from: glove80.p3, to: key:KEY_A }
+  - { from: glove80.p4, to: key:KEY_Q }
+  - { from: glove80.p5, to: key:KEY_1 }
+  - { from: glove80.p6, to: key:KEY_F2 }
+
+  # Ring Column
+  - { from: glove80.r1, to: key:KEY_END }
+  - { from: glove80.r2, to: key:KEY_X }
+  - { from: glove80.r3, to: key:KEY_S }
+  - { from: glove80.r4, to: key:KEY_W }
+  - { from: glove80.r5, to: key:KEY_2 }
+  - { from: glove80.r6, to: key:KEY_F3 }
+
+  # Middle Column
+  - { from: glove80.m1, to: key:KEY_LEFT }
+  - { from: glove80.m2, to: key:KEY_C }
+  - { from: glove80.m3, to: key:KEY_D }
+  - { from: glove80.m4, to: key:KEY_E }
+  - { from: glove80.m5, to: key:KEY_3 }
+  - { from: glove80.m6, to: key:KEY_F4 }
+
+  # Index Column
+  - { from: glove80.i1, to: key:KEY_RIGHT }
+  - { from: glove80.i2, to: key:KEY_V }
+  - { from: glove80.i3, to: key:KEY_F }
+  - { from: glove80.i4, to: key:KEY_R }
+  - { from: glove80.i5, to: key:KEY_4 }
+  - { from: glove80.i6, to: key:KEY_F5 }
+
+  # Index Extra (Inner Column)
+  - { from: glove80.ie2, to: key:KEY_B }
+  - { from: glove80.ie3, to: key:KEY_G }
+  - { from: glove80.ie4, to: key:KEY_T }
+  - { from: glove80.ie5, to: key:KEY_5 }
+
+  # Thumb Cluster Lower Row (Row 1 height)
+  - { from: glove80.t1, to: key:KEY_BACKSPACE }
+  - { from: glove80.t2, to: key:KEY_DELETE }
+  - { from: glove80.t3, to: key:KEY_LEFTALT }
+
+  # Thumb Cluster Upper Row (Row 2 height)
+  - { from: glove80.t4, to: key:KEY_LEFTSHIFT }
+  - { from: glove80.t5, to: key:KEY_LEFTCTRL }
+  - { from: glove80.t6, to: key:KEY_SPACE }

@@ -1,0 +1,54 @@
+# PROFILE: redout-2 (Steam App ID: 1799930)
+# DEVICES: tlcm, vkb_right, vkb_left
+# OUTPUT:  CPit V-Gamepad
+
+steam_app_id: 1799930
+virtual_devices:
+  keyboard: false
+  mouse: false
+  joystick: false
+  gamepad: true
+
+maps:
+  # =================================
+  # 1. PEDALS (tlcm)
+  # =================================
+  - name: Throttle (RT Axis)
+    from: tlcm.left
+    to: { axis_to_axis: { out: gamepad_axis:ABS_RZ, out_min: 0, out_max: 255 } }
+
+  - name: Left Bumper (Pedal)
+    from: tlcm.right
+    to: { pedal_to_btn: { threshold: 0.5, out: gamepad_btn:LB } }
+
+  # =================================
+  # 2. RIGHT STICK (vkb_right)
+  # =================================
+  - name: Steer (Left Stick X)
+    from: vkb_right.x
+    to: { axis_to_axis: { out: gamepad_axis:ABS_X } }
+
+  - name: Pitch (Right Stick Y)
+    from: vkb_right.y
+    to: { axis_to_axis: { out: gamepad_axis:ABS_RY } }
+
+  - name: D-Pad Right
+    from: vkb_right.t1a
+    to: { btn_to_axis: { out: gamepad_axis:ABS_HAT0X, pressed: 1, released: 0 } }
+
+  - { from: vkb_right.th1, to: gamepad_btn:RB }
+
+  # =================================
+  # 3. LEFT STICK (vkb_left)
+  # =================================
+  - name: Strafe (Right Stick X, Inverted)
+    from: vkb_left.x
+    to: { axis_to_axis: { out: gamepad_axis:ABS_RX, invert: true } }
+
+  - name: D-Pad Left
+    from: vkb_left.t1a
+    to: { btn_to_axis: { out: gamepad_axis:ABS_HAT0X, pressed: -1, released: 0 } }
+
+  - name: D-Pad Down
+    from: vkb_left.th1
+    to: { btn_to_axis: { out: gamepad_axis:ABS_HAT0Y, pressed: 1, released: 0 } }

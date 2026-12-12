@@ -1,0 +1,65 @@
+# Real hardware device map for MoErgo Glove80 Left
+# Hardware: Vendor=16c0 Product=27db ("MoErgo Glove80 Left")
+
+id: glove80
+match:
+  vendor: 0x16c0
+  product: 0x27db
+  name: "MoErgo Glove80 Left"
+grab: true
+aliases:
+  # Row 6 (F-Row: PE, P, R, M, I)
+  pe6: KEY(288)
+  p6: KEY(289)
+  r6: KEY(290)
+  m6: KEY(291)
+  i6: KEY(292)
+
+  # Row 5 (Number Row: PE, P, R, M, I, IE)
+  pe5: KEY(293)
+  p5: KEY(294)
+  r5: KEY(295)
+  m5: KEY(296)
+  i5: KEY(297)
+  ie5: KEY(298)
+
+  # Row 4 (Upper Row: PE, P, R, M, I, IE)
+  pe4: KEY(299)
+  p4: KEY(300)
+  r4: KEY(301)
+  m4: KEY(302)
+  i4: KEY(303)
+  ie4: KEY(704)
+
+  # Row 3 (Home Row: PE, P, R, M, I, IE)
+  pe3: KEY(705)
+  p3: KEY(706)
+  r3: KEY(707)
+  m3: KEY(708)
+  i3: KEY(709)
+  ie3: KEY(710)
+
+  # Row 2 (Lower Row: PE, P, R, M, I, IE)
+  pe2: KEY(711)
+  p2: KEY(712)
+  r2: KEY(713)
+  m2: KEY(714)
+  i2: KEY(715)
+  ie2: KEY(716)
+
+  # Thumb Cluster Upper (Row 2 height: T4, T5, T6)
+  t4: KEY(717)
+  t5: KEY(718)
+  t6: KEY(719)
+
+  # Row 1 (Bottom Row: PE, P, R, M, I)
+  pe1: KEY(727)
+  p1: KEY(720)
+  r1: KEY(721)
+  m1: KEY(722)
+  i1: KEY(723)
+
+  # Thumb Cluster Lower (Row 1 height: T1, T2, T3)
+  t1: KEY(724)
+  t2: KEY(725)
+  t3: KEY(726)

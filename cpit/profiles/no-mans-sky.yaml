@@ -1,0 +1,54 @@
+# PROFILE: no-mans-sky (Steam App ID: 275850)
+# DEVICE: cyborg
+#
+#   |   _   |   P   |   R   |   M   |   I   |       |   T   |       |       |
+#   |===============================================================================
+# 5 |       |   u   |   i   |   o   |   p   |       |       |
+# 4 |       |   q   |   t   |   2   |   1   |       |       |
+# 3 |   c   |   q   |   2   |   f   |   g   |   r   |   bs  |   =   |  tab  |  esc
+# 2 |       |  lctr | lshft |  spc  |   e   |       |       |
+# 1 |       |  lalt |   z   |   x   |   v   |       |       |
+
+steam_app_id: 275850
+virtual_devices:
+  keyboard: true
+  mouse: false
+  joystick: false
+  gamepad: false
+
+maps:
+  # Pinkie
+  - { from: cyborg.pe, to: key:KEY_C }
+  - { from: cyborg.p5, to: key:KEY_U }
+  - { from: cyborg.p4, to: key:KEY_Q }
+  - { from: cyborg.p3, to: key:KEY_Q }
+  - { from: cyborg.p2, to: key:KEY_LEFTCTRL }
+  - { from: cyborg.p1, to: key:KEY_LEFTALT }
+
+  # Ring
+  - { from: cyborg.r5, to: key:KEY_I }
+  - { from: cyborg.r4, to: key:KEY_T }
+  - { from: cyborg.r3, to: key:KEY_2 }
+  - { from: cyborg.r2, to: key:KEY_LEFTSHIFT }
+  - { from: cyborg.r1, to: key:KEY_Z }
+
+  # Middle
+  - { from: cyborg.m5, to: key:KEY_O }
+  - { from: cyborg.m4, to: key:KEY_1 }
+  - { from: cyborg.m3, to: key:KEY_F }
+  - { from: cyborg.m2, to: key:KEY_SPACE }
+  - { from: cyborg.m1, to: key:KEY_X }
+
+  # Index
+  - { from: cyborg.i5, to: key:KEY_P }
+  - { from: cyborg.i4, to: key:KEY_2 }
+  - { from: cyborg.i3, to: key:KEY_G }
+  - { from: cyborg.i2, to: key:KEY_E }
+  - { from: cyborg.i1, to: key:KEY_V }
+  - { from: cyborg.ie, to: key:KEY_R }
+
+  # Thumb
+  - { from: cyborg.t4, to: key:KEY_BACKSPACE }
+  - { from: cyborg.t3, to: key:KEY_EQUAL }
+  - { from: cyborg.t2, to: key:KEY_TAB }
+  - { from: cyborg.t1, to: key:KEY_ESC }

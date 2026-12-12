@@ -1,82 +1,103 @@
-# Sample MechWarrior 5: Mercenaries profile combining VKB stick + G920 pedals.
-# Steam Launch Options: `cpit launch -- %command%`
+# PROFILE: mw5 (Steam App IDs: 784080, 2000890)
+# DEVICES: tlcm, vkb_right, vkb_left
+# OUTPUT:  CPit V-Keyboard + CPit V-Mouse
 
-steam_app_id: 784080
+steam_app_id: [784080, 2000890]
 virtual_devices:
-  joystick: true
-  gamepad: false # hidden to avoid XInput conflicts
   keyboard: true
-  mouse: false
+  mouse: true
+  joystick: false
+  gamepad: false
 
 maps:
-  # 10-band throttle via numpad 0..9 pulse on band transitions
-  - name: Throttle Bands
-    from: g920.gas
+  # =================================
+  # 1. PEDALS (tlcm)
+  # =================================
+  - name: Throttle Bands (0..9)
+    from: tlcm.left
     to:
       pedal_to_numpad:
         hysteresis: 0.02
         mode: pulse
         pulse_ms: 40
         bands:
-          - { min: 0.0, max: 0.1, out: key:KEY_KP0 }
-          - { min: 0.1, max: 0.2, out: key:KEY_KP1 }
-          - { min: 0.2, max: 0.3, out: key:KEY_KP2 }
-          - { min: 0.3, max: 0.4, out: key:KEY_KP3 }
-          - { min: 0.4, max: 0.5, out: key:KEY_KP4 }
-          - { min: 0.5, max: 0.6, out: key:KEY_KP5 }
-          - { min: 0.6, max: 0.7, out: key:KEY_KP6 }
-          - { min: 0.7, max: 0.8, out: key:KEY_KP7 }
-          - { min: 0.8, max: 0.9, out: key:KEY_KP8 }
-          - { min: 0.9, max: 1.0, out: key:KEY_KP9 }
+          - { min: 0.0, max: 0.1, out: key:KEY_0 }
+          - { min: 0.1, max: 0.2, out: key:KEY_1 }
+          - { min: 0.2, max: 0.3, out: key:KEY_2 }
+          - { min: 0.3, max: 0.4, out: key:KEY_3 }
+          - { min: 0.4, max: 0.5, out: key:KEY_4 }
+          - { min: 0.5, max: 0.6, out: key:KEY_5 }
+          - { min: 0.6, max: 0.7, out: key:KEY_6 }
+          - { min: 0.7, max: 0.8, out: key:KEY_7 }
+          - { min: 0.8, max: 0.9, out: key:KEY_8 }
+          - { min: 0.9, max: 1.0, out: key:KEY_9 }
 
-  - name: Brake / Jump Jets
-    from: g920.brake
-    to: { pedal_to_btn: { threshold: 0.4, out: key:KEY_SPACE } }
+  - name: Right Pedal -> Left Shift
+    from: tlcm.right
+    to: { pedal_to_btn: { threshold: 0.5, out: key:KEY_LEFTSHIFT } }
 
-  - name: Reverse Throttle Toggle
-    from: g920.clutch
+  - name: Brake Pedal -> S
+    from: tlcm.brake
+    to: { pedal_to_btn: { threshold: 0.5, out: key:KEY_S } }
 
-  - name: Stick X
-    from: vkb_gladiator.ABS_X
+  # =================================
+  # 2. RIGHT STICK (vkb_right)
+  # =================================
+  - name: Mouse Look X
+    from: vkb_right.x
+    to: { axis_to_rel: { out: mouse_rel:REL_X } }
+
+  - name: Mouse Look Y
+    from: vkb_right.y
+    to: { axis_to_rel: { out: mouse_rel:REL_Y, invert: true } }
+
+  - { from: vkb_right.t1a, to: key:KEY_SLASH }
+  - { from: vkb_right.t2a, to: key:KEY_RIGHTBRACE }
+  - { from: vkb_right.th1, to: key:KEY_DOT }
+  - { from: vkb_right.th2, to: key:KEY_K }
+  - { from: vkb_right.i1, to: key:KEY_TAB }
+  - { from: vkb_right.p1, to: key:KEY_E }
+
+  - name: Right Hat0 Y
+    from: vkb_right.hat0y
     to:
-      axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.05, outer_deadzone: 0.95, curve: 1.8 }
+      - axis_to_btn: { threshold: 0.5, direction: negative, out: key:KEY_EQUAL }
+      - axis_to_btn: { threshold: 0.5, direction: positive, out: key:KEY_MINUS }
 
-  - name: Stick Y
-    from: vkb_gladiator.ABS_Y
+  - { from: vkb_right.hat1c, to: key:KEY_PAGEDOWN }
+  - { from: vkb_right.hat2r, to: key:KEY_B }
+  - { from: vkb_right.f1, to: key:KEY_0 }
+  - { from: vkb_right.f2, to: key:KEY_0 }
+  - { from: vkb_right.f3, to: key:KEY_0 }
+
+  # =================================
+  # 3. LEFT STICK (vkb_left)
+  # =================================
+  - { from: vkb_left.t1a, to: key:KEY_BACKSLASH }
+  - { from: vkb_left.t2a, to: key:KEY_LEFTBRACE }
+  - { from: vkb_left.th1, to: key:KEY_COMMA }
+  - { from: vkb_left.th2, to: key:KEY_H }
+  - { from: vkb_left.i1, to: key:KEY_J }
+  - { from: vkb_left.p1, to: key:KEY_SPACE }
+
+  - name: Left Hat0 X (A / D)
+    from: vkb_left.hat0x
     to:
-      axis_to_axis: { out: joy_axis:ABS_Y, deadzone: 0.05, outer_deadzone: 0.95, curve: 1.8 }
+      - axis_to_btn: { threshold: 0.5, direction: negative, out: key:KEY_A }
+      - axis_to_btn: { threshold: 0.5, direction: positive, out: key:KEY_D }
 
-  - { from: vkb_gladiator.trigger, to: joy_btn:1 }
-
-  - name: Fire Group Lock
-    from: vkb_gladiator.thumb
-    to: { toggle: { name: fire_group_lock, out: joy_btn:2 } }
-
-  - name: Sniper Shift
-    from: vkb_gladiator.pinkie
-    to: { shift: sniper }
-
-  # Hold pinkie switch for high-precision aiming curve
-  - name: Sniper Aim X
-    layer: sniper
-    from: vkb_gladiator.ABS_X
+  - name: Left Hat0 Y (W / Minus)
+    from: vkb_left.hat0y
     to:
-      axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.05, outer_deadzone: 0.95, curve: 3.0 }
+      - axis_to_btn: { threshold: 0.5, direction: negative, out: key:KEY_W }
+      - axis_to_btn: { threshold: 0.5, direction: positive, out: key:KEY_MINUS }
 
-  - name: Sniper Aim Y
-    layer: sniper
-    from: vkb_gladiator.ABS_Y
-    to:
-      axis_to_axis: { out: joy_axis:ABS_Y, deadzone: 0.05, outer_deadzone: 0.95, curve: 3.0 }
-
-  # Game action inventory: run `cpit todo mw5` to review what still needs binding
-  - name: Override Shutdown
-    note: key:KEY_O
-    from: vkb_gladiator.BTN_TOP
-
-  - name: Night Vision
-    note: put on base switch
-    to: key:KEY_N
-
-  - name: Center Legs to Torso
-    to: key:KEY_C
+  - { from: vkb_left.hat1r, to: key:KEY_T }
+  - { from: vkb_left.hat1l, to: key:KEY_BACKSPACE }
+  - { from: vkb_left.hat1c, to: key:KEY_N }
+  - { from: vkb_left.hat2u, to: key:KEY_0 }
+  - { from: vkb_left.hat2r, to: key:KEY_0 }
+  - { from: vkb_left.hat2d, to: key:KEY_0 }
+  - { from: vkb_left.f1, to: key:KEY_KP9 }
+  - { from: vkb_left.f2, to: key:KEY_KP8 }
+  - { from: vkb_left.f3, to: key:KEY_KP1 }

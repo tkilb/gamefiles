@@ -1,0 +1,46 @@
+# PROFILE: arc-raiders
+# DEVICE: cyborg
+#
+#   |   _   |   P   |   R   |   M   |   I   |       |   T   |       |       |
+#   |================================================================================
+# 5 |       |   _   |   _   |   _   |   _   |       |       |
+# 4 |       |   _   |   g   |   t   |   h   |       |       |
+# 3 |   f   |   3   |   b   |   2   |   1   |   r   |   _   |   _   |  tab  |   esc
+# 2 |       |  lctr | lshft |  spc  |   e   |       |       |
+# 1 |       |   _   |  lalt |  lalt |   m   |       |       |
+
+steam_app_id: 1808500
+virtual_devices:
+  keyboard: true
+  mouse: false
+  joystick: false
+  gamepad: false
+
+maps:
+  # Pinkie
+  - { from: cyborg.pe, to: key:KEY_F }
+  - { from: cyborg.p3, to: key:KEY_3 }
+  - { from: cyborg.p2, to: key:KEY_LEFTCTRL }
+
+  # Ring
+  - { from: cyborg.r4, to: key:KEY_G }
+  - { from: cyborg.r3, to: key:KEY_B }
+  - { from: cyborg.r2, to: key:KEY_LEFTSHIFT }
+  - { from: cyborg.r1, to: key:KEY_LEFTALT }
+
+  # Middle
+  - { from: cyborg.m4, to: key:KEY_T }
+  - { from: cyborg.m3, to: key:KEY_2 }
+  - { from: cyborg.m2, to: key:KEY_SPACE }
+  - { from: cyborg.m1, to: key:KEY_LEFTALT }
+
+  # Index
+  - { from: cyborg.i4, to: key:KEY_H }
+  - { from: cyborg.i3, to: key:KEY_1 }
+  - { from: cyborg.i2, to: key:KEY_E }
+  - { from: cyborg.i1, to: key:KEY_M }
+  - { from: cyborg.ie, to: key:KEY_R }
+
+  # Thumb
+  - { from: cyborg.t2, to: key:KEY_TAB }
+  - { from: cyborg.t1, to: key:KEY_ESC }

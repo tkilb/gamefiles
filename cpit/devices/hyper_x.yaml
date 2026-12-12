@@ -1,0 +1,11 @@
+# Real hardware device map for HyperX Pulsefire Haste Wireless (passive mouse button listener)
+# Hardware: "HP, Inc HyperX Pulsefire Haste Wireless"
+
+id: hyper_x
+match:
+  name: "HP, Inc HyperX Pulsefire Haste Wireless"
+grab: false
+aliases:
+  mouse3: KEY(274)
+  mouse4: KEY(276)
+  mouse5: KEY(275)
