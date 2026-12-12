@@ -1,0 +1,13 @@
+# Real hardware device map for HyperX Pulsefire Haste Wireless (HID Keyboard macro interface)
+# Hardware: Vendor=03f0 Product=028e ("HP, Inc HyperX Pulsefire Haste Wireless Keyboard")
+# Separate evdev node from the mouse pointer, so `grab: true` safely captures DPI/macro keys
+# without touching mouse movement or standard mouse buttons.
+
+id: hyper_x_kb
+match:
+  vendor: 0x03f0
+  product: 0x028e
+  name: "HP, Inc HyperX Pulsefire Haste Wireless Keyboard"
+grab: true
+aliases:
+  dpi: KEY_SCROLLLOCK
