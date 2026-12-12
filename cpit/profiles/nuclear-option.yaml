@@ -1,0 +1,228 @@
+# PROFILE: nuclear-option (Steam App ID: 2168680)
+# DEVICES: vkb_right, orion2, tlcm
+# OUTPUT:  CPit V-Joystick + CPit V-Keyboard + CPit V-Mouse
+# Steam Launch Options: PULSE_SINK=stereo_upmix $HOME/bin/cpit launch -- %command%
+
+steam_app_id: 2168680
+virtual_devices:
+  joystick: true
+  gamepad: false
+  keyboard: true
+  mouse: true
+
+maps:
+  # =================================
+  # 1. FLIGHT AXES
+  # =================================
+  - name: Roll
+    from: vkb_right.x
+    to:
+      axis_to_axis: { out: joy_axis:ABS_X }
+
+  - name: Pitch
+    from: vkb_right.y
+    to:
+      axis_to_axis: { out: joy_axis:ABS_Y, invert: true }
+
+  - name: Yaw Rudder
+    neg: tlcm.left
+    pos: tlcm.right
+    to:
+      combined_axis: { out: joy_axis:ABS_RZ, invert: true, deadzone: 0.02 }
+
+  - name: Throttle
+    from: orion2.thr_r
+    to:
+      axis_to_axis:
+        out: joy_axis:ABS_THROTTLE
+        invert: true
+        points: [[-1.0, -1.0], [-0.992, -1.0], [1.0, 1.0]] # 0.4% idle snap
+
+  - name: Analog Wheel Brake
+    note: tlcm.brake
+    to: key:KEY_B
+
+  # VTOL Nozzles (Master Safe switches 90 deg hover detent between 110 deg & 120 deg)
+  - name: VTOL 110 Mode
+    from: orion2.master_safe_up
+    to: { shift: vtol_110 }
+
+  - name: VTOL 120 Mode
+    from: orion2.master_safe_down
+    to: { shift: vtol_120 }
+
+  - name: VTOL Nozzles (Default 110 deg)
+    from: orion2.dial
+    to:
+      axis_to_axis:
+        out: joy_axis:ABS_RUDDER
+        points: [[-1.0, 1.0], [0.0, 0.264], [1.0, 0.0]]
+
+  - name: VTOL Nozzles (110 deg Layer)
+    layer: vtol_110
+    from: orion2.dial
+    to:
+      axis_to_axis:
+        out: joy_axis:ABS_RUDDER
+        points: [[-1.0, 1.0], [0.0, 0.264], [1.0, 0.0]]
+
+  - name: VTOL Nozzles (120 deg Layer)
+    layer: vtol_120
+    from: orion2.dial
+    to:
+      axis_to_axis:
+        out: joy_axis:ABS_RUDDER
+        points: [[-1.0, 1.0], [0.0, 0.325], [1.0, 0.0]]
+
+  - name: Axis Modifier
+    to: joy_btn:BTN_TRIGGER_HAPPY1
+
+  # =================================
+  # 2. WEAPONS & COUNTERMEASURES
+  # =================================
+  - name: Fire Single (Stage 1)
+    from: vkb_right.t1a
+    to: { pulse: { out: key:KEY_SPACE, duration_ms: 50 } }
+
+  - name: Fire Salvo (Stage 2)
+    from: vkb_right.t1b
+    to: joy_btn:1
+
+  - name: Target Select
+    from: [orion2.r, vkb_right.t2a]
+    to: key:KEY_ENTER
+
+  - name: Target Cancel
+    from: [orion2.p2, vkb_right.t2b]
+    to: key:KEY_BACKSPACE
+
+  - name: Next Weapon
+    from: vkb_right.hat1r
+    to: key:KEY_TAB
+
+  - name: Previous Weapon
+    from: vkb_right.hat1l
+    to: key:KEY_P
+
+  - name: Open Weapon Wheel
+    to: joy_btn:BTN_TRIGGER_HAPPY3
+
+  - name: Deploy Countermeasures
+    from: orion2.t2_push
+    to: key:KEY_X
+
+  - name: Next Countermeasure
+    from: orion2.t2_up
+    to: key:KEY_V
+
+  # =================================
+  # 3. AIRCRAFT SYSTEMS
+  # =================================
+  - name: Activate Brake
+    from: [orion2.t2_down, orion2.t3_forward]
+    to: key:KEY_B
+
+  - name: Toggle Landing Gear
+    from: orion2.t3_back
+    to: key:KEY_G
+
+  - name: Toggle Flight Assist
+    to: key:KEY_F
+
+  - name: Toggle Radar
+    to: key:KEY_R
+
+  - name: Toggle Night Vision
+    to: key:KEY_N
+
+  - name: Toggle Navigation Lights
+    to: joy_btn:BTN_TRIGGER_HAPPY6
+
+  - name: Toggle Engine
+    from: orion2.eng_dis
+    to: joy_btn:BTN_TRIGGER_HAPPY7
+
+  - name: Eject
+    from: orion2.jett
+    to: joy_btn:BTN_TRIGGER_HAPPY8
+
+  # =================================
+  # 4. CAMERA, VIEW & TACTICAL MAP
+  # =================================
+  - name: Pan View
+    from: vkb_right.rx
+    to:
+      axis_to_axis: { out: joy_axis:ABS_RX }
+
+  - name: Tilt View
+    from: vkb_right.ry
+    to:
+      axis_to_axis: { out: joy_axis:ABS_RY, invert: true }
+
+  - name: Slew X (Orion2 Arrows)
+    from: orion2.i_x
+    to:
+      - axis_to_btn: { threshold: 0.5, direction: negative, out: key:KEY_LEFT }
+      - axis_to_btn: { threshold: 0.5, direction: positive, out: key:KEY_RIGHT }
+
+  - name: Slew Y (Orion2 Arrows)
+    from: orion2.i_y
+    to:
+      - axis_to_btn: { threshold: 0.5, direction: negative, out: key:KEY_UP }
+      - axis_to_btn: { threshold: 0.5, direction: positive, out: key:KEY_DOWN }
+
+  - name: POV Hat X
+    from: vkb_right.hat0x
+    to:
+      axis_to_axis: { out: joy_axis:ABS_HAT0X, out_min: -1, out_max: 1 }
+
+  - name: POV Hat Y
+    from: vkb_right.hat0y
+    to:
+      axis_to_axis: { out: joy_axis:ABS_HAT0Y, out_min: -1, out_max: 1 }
+
+  - name: Center View
+    from: [vkb_right.hat0c, vkb_right.p1]
+    to: key:KEY_KP5
+
+  - name: Toggle Tactical Map
+    from: orion2.i_push
+    to: key:KEY_M
+
+  - name: Zoom
+    from: orion2.m_axis
+    to:
+      axis_to_rel: { out: mouse_rel:REL_WHEEL, deadzone: 0.15, sensitivity: 1.5, tick_ms: 60 }
+
+  - name: Switch View
+    to: key:KEY_L
+
+  - name: Free Look
+    to: joy_btn:BTN_TRIGGER_HAPPY9
+
+  - name: FOV Increase
+    to: key:KEY_PAGEUP
+
+  - name: FOV Decrease
+    to: key:KEY_PAGEDOWN
+
+  - name: Camera Jump / Jump Map
+    to: joy_btn:BTN_TRIGGER_HAPPY10
+
+  - name: Open Radial Menu
+    to: joy_btn:BTN_TRIGGER_HAPPY11
+
+  - name: Look At Target
+    to: joy_btn:BTN_TRIGGER_HAPPY12
+
+  - name: Look At Enemy Aircraft
+    to: joy_btn:BTN_TRIGGER_HAPPY13
+
+  - name: Jump to Enemy Aircraft
+    to: joy_btn:BTN_TRIGGER_HAPPY14
+
+  # =================================
+  # 5. SESSION & UTILITY
+  # =================================
+  - name: Pause
+    to: key:KEY_ESC
