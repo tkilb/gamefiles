@@ -9,7 +9,7 @@ return {
 		joystick = true,
 		gamepad = false,
 		keyboard = true,
-		mouse = false,
+		mouse = true,
 	},
 
 	maps = {
@@ -65,13 +65,6 @@ return {
 				points = { { -1.0, 1.0 }, { 0.0, 0.325 }, { 1.0, 0.0 } },
 			}),
 		}),
-		map("VTOL Nozzles Digital Step", {
-			from = "orion2.m_axis",
-			to = {
-				axis_to_btn({ threshold = 0.5, direction = "negative", out = joy_btn("BTN_TRIGGER_HAPPY15") }),
-				axis_to_btn({ threshold = 0.5, direction = "positive", out = joy_btn("BTN_TRIGGER_HAPPY16") }),
-			},
-		}),
 		map("Axis Modifier", { to = joy_btn("BTN_TRIGGER_HAPPY1") }),
 
 		-- =================================
@@ -82,8 +75,8 @@ return {
 			to = pulse({ out = key("KEY_SPACE"), duration_ms = 50 }),
 		}),
 		map("Fire Salvo (Stage 2)", { from = "vkb_right.t1b", to = joy_btn(1) }),
-		map("Target Select", { from = "vkb_right.p1", to = key("KEY_ENTER") }),
-		map("Target Cancel", { from = "vkb_right.t2b", to = key("KEY_BACKSPACE") }),
+		map("Target Select", { from = "orion2.r", to = key("KEY_ENTER") }),
+		map("Target Cancel", { from = "orion2.p2", to = key("KEY_BACKSPACE") }),
 		map("Next Weapon", { from = "vkb_right.hat1r", to = key("KEY_TAB") }),
 		map("Previous Weapon", { from = "vkb_right.hat1l", to = key("KEY_P") }),
 		map("Open Weapon Wheel", { to = joy_btn("BTN_TRIGGER_HAPPY3") }),
@@ -109,8 +102,14 @@ return {
 		-- =================================
 		map("Pan View", { from = "vkb_right.rx", to = axis_to_axis({ out = joy_axis("ABS_RX") }) }),
 		map("Tilt View", { from = "vkb_right.ry", to = axis_to_axis({ out = joy_axis("ABS_RY"), invert = true }) }),
-		map("Slew X (Orion2)", { from = "orion2.i_x", to = axis_to_axis({ out = joy_axis("ABS_Z"), deadzone = 0.05 }) }),
-		map("Slew Y (Orion2)", { from = "orion2.i_y", to = axis_to_axis({ out = joy_axis("ABS_RZ"), deadzone = 0.05 }) }),
+		map(
+			"Slew X (Orion2)",
+			{ from = "orion2.i_x", to = axis_to_axis({ out = joy_axis("ABS_Z"), deadzone = 0.05 }) }
+		),
+		map(
+			"Slew Y (Orion2)",
+			{ from = "orion2.i_y", to = axis_to_axis({ out = joy_axis("ABS_RZ"), deadzone = 0.05 }) }
+		),
 		map(
 			"POV Hat X",
 			{ from = "vkb_right.hat0x", to = axis_to_axis({ out = joy_axis("ABS_HAT0X"), out_min = -1, out_max = 1 }) }
@@ -120,7 +119,11 @@ return {
 			{ from = "vkb_right.hat0y", to = axis_to_axis({ out = joy_axis("ABS_HAT0Y"), out_min = -1, out_max = 1 }) }
 		),
 		map("Center View", { from = "vkb_right.hat0c", to = key("KEY_KP5") }),
-		map("Toggle Tactical Map", { to = key("KEY_M") }),
+		map("Toggle Tactical Map", { from = "orion2.i_push", to = key("KEY_M") }),
+		map("Zoom", {
+			from = "orion2.m_axis",
+			to = axis_to_rel({ out = mouse_rel("REL_WHEEL"), deadzone = 0.15, sensitivity = 1.5, tick_ms = 60 }),
+		}),
 		map("Switch View", { to = key("KEY_L") }),
 		map("Free Look", { to = joy_btn("BTN_TRIGGER_HAPPY9") }),
 		map("FOV Increase", { to = key("KEY_PAGEUP") }),
