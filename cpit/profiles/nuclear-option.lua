@@ -61,9 +61,13 @@ return {
     },
 
     tlcm = {
-      -- Dual-pedal combined yaw (abs_x + abs_y -> ABS_RZ) pending combined_axes translator
-      left  = todo("Yaw Left Pedal -> combined ABS_RZ"),
-      right = todo("Yaw Right Pedal -> combined ABS_RZ"),
+      -- Dual-pedal combined rudder (left -> -1.0, right -> +1.0 on ABS_RZ)
+      combined_axis({
+        neg = "left",
+        pos = "right",
+        out = joy_axis("ABS_RZ"),
+        deadzone = 0.02,
+      }),
       brake = todo("Analog Brake Axis", { out = key("KEY_B") }),
     },
   },
