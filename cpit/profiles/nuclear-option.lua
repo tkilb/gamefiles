@@ -12,24 +12,24 @@ return {
 		mouse = false,
 	},
 
-	actions = {
+	maps = {
 		-- =================================
 		-- 1. FLIGHT AXES
 		-- =================================
-		action("Roll", {
+		map("Roll", {
 			from = "vkb_right.x",
 			to = axis_to_axis({ out = joy_axis("ABS_X") }),
 		}),
-		action("Pitch", {
+		map("Pitch", {
 			from = "vkb_right.y",
 			to = axis_to_axis({ out = joy_axis("ABS_Y"), invert = true }),
 		}),
-		action("Yaw Rudder", {
+		map("Yaw Rudder", {
 			neg = "tlcm.left",
 			pos = "tlcm.right",
 			to = combined_axis({ out = joy_axis("ABS_RZ"), invert = true, deadzone = 0.02 }),
 		}),
-		action("Throttle", {
+		map("Throttle", {
 			from = "orion2.thr_r",
 			to = axis_to_axis({
 				out = joy_axis("ABS_THROTTLE"),
@@ -37,19 +37,19 @@ return {
 				points = { { -1.0, -1.0 }, { -0.992, -1.0 }, { 1.0, 1.0 } }, -- 0.4% idle snap
 			}),
 		}),
-		action("Analog Wheel Brake", { to = key("KEY_B"), note = "tlcm.brake" }),
+		map("Analog Wheel Brake", { to = key("KEY_B"), note = "tlcm.brake" }),
 
 		-- VTOL Nozzles (Master Safe switches 90 deg hover detent between 110 deg & 120 deg)
-		action("VTOL 110 Mode", { from = "orion2.master_safe_up", to = shift("vtol_110") }),
-		action("VTOL 120 Mode", { from = "orion2.master_safe_down", to = shift("vtol_120") }),
-		action("VTOL Nozzles (Default 110 deg)", {
+		map("VTOL 110 Mode", { from = "orion2.master_safe_up", to = shift("vtol_110") }),
+		map("VTOL 120 Mode", { from = "orion2.master_safe_down", to = shift("vtol_120") }),
+		map("VTOL Nozzles (Default 110 deg)", {
 			from = "orion2.dial",
 			to = axis_to_axis({
 				out = joy_axis("ABS_RUDDER"),
 				points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
 			}),
 		}),
-		action("VTOL Nozzles (110 deg Layer)", {
+		map("VTOL Nozzles (110 deg Layer)", {
 			layer = "vtol_110",
 			from = "orion2.dial",
 			to = axis_to_axis({
@@ -57,7 +57,7 @@ return {
 				points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
 			}),
 		}),
-		action("VTOL Nozzles (120 deg Layer)", {
+		map("VTOL Nozzles (120 deg Layer)", {
 			layer = "vtol_120",
 			from = "orion2.dial",
 			to = axis_to_axis({
@@ -65,75 +65,75 @@ return {
 				points = { { -1.0, 1.0 }, { 0.0, 0.325 }, { 1.0, 0.0 } },
 			}),
 		}),
-		action("VTOL Nozzles Digital Step", {
+		map("VTOL Nozzles Digital Step", {
 			from = "orion2.m_axis",
 			to = {
 				axis_to_btn({ threshold = 0.5, direction = "negative", out = joy_btn("BTN_TRIGGER_HAPPY15") }),
 				axis_to_btn({ threshold = 0.5, direction = "positive", out = joy_btn("BTN_TRIGGER_HAPPY16") }),
 			},
 		}),
-		action("Axis Modifier", { to = joy_btn("BTN_TRIGGER_HAPPY1") }),
+		map("Axis Modifier", { to = joy_btn("BTN_TRIGGER_HAPPY1") }),
 
 		-- =================================
 		-- 2. WEAPONS & COUNTERMEASURES
 		-- =================================
-		action("Fire Single (Stage 1)", {
+		map("Fire Single (Stage 1)", {
 			from = "vkb_right.t1a",
 			to = pulse({ out = key("KEY_SPACE"), duration_ms = 50 }),
 		}),
-		action("Fire Salvo (Stage 2)", { from = "vkb_right.t1b", to = joy_btn(1) }),
-		action("Target Select", { from = "vkb_right.p1", to = key("KEY_ENTER") }),
-		action("Target Cancel", { from = "vkb_right.t2b", to = key("KEY_BACKSPACE") }),
-		action("Next Weapon", { from = "vkb_right.hat1r", to = key("KEY_TAB") }),
-		action("Previous Weapon", { from = "vkb_right.hat1l", to = key("KEY_P") }),
-		action("Open Weapon Wheel", { to = joy_btn("BTN_TRIGGER_HAPPY3") }),
-		action("Link Guns", { to = joy_btn("BTN_TRIGGER_HAPPY4") }),
-		action("Deploy Countermeasures", { from = "orion2.t2_push", to = key("KEY_X") }),
-		action("Next Countermeasure", { from = "orion2.t2_up", to = key("KEY_V") }),
-		action("Toggle Turret Control", { to = joy_btn("BTN_TRIGGER_HAPPY5") }),
+		map("Fire Salvo (Stage 2)", { from = "vkb_right.t1b", to = joy_btn(1) }),
+		map("Target Select", { from = "vkb_right.p1", to = key("KEY_ENTER") }),
+		map("Target Cancel", { from = "vkb_right.t2b", to = key("KEY_BACKSPACE") }),
+		map("Next Weapon", { from = "vkb_right.hat1r", to = key("KEY_TAB") }),
+		map("Previous Weapon", { from = "vkb_right.hat1l", to = key("KEY_P") }),
+		map("Open Weapon Wheel", { to = joy_btn("BTN_TRIGGER_HAPPY3") }),
+		map("Link Guns", { to = joy_btn("BTN_TRIGGER_HAPPY4") }),
+		map("Deploy Countermeasures", { from = "orion2.t2_push", to = key("KEY_X") }),
+		map("Next Countermeasure", { from = "orion2.t2_up", to = key("KEY_V") }),
+		map("Toggle Turret Control", { to = joy_btn("BTN_TRIGGER_HAPPY5") }),
 
 		-- =================================
 		-- 3. AIRCRAFT SYSTEMS
 		-- =================================
-		action("Activate Brake", { from = { "orion2.t2_down", "orion2.t3_forward" }, to = key("KEY_B") }),
-		action("Toggle Landing Gear", { from = "orion2.t3_back", to = key("KEY_G") }),
-		action("Toggle Flight Assist", { to = key("KEY_F") }),
-		action("Toggle Radar", { to = key("KEY_R") }),
-		action("Toggle Night Vision", { to = key("KEY_N") }),
-		action("Toggle Navigation Lights", { to = joy_btn("BTN_TRIGGER_HAPPY6") }),
-		action("Toggle Engine", { from = "orion2.eng_dis", to = joy_btn("BTN_TRIGGER_HAPPY7") }),
-		action("Eject", { from = "orion2.jett", to = joy_btn("BTN_TRIGGER_HAPPY8") }),
+		map("Activate Brake", { from = { "orion2.t2_down", "orion2.t3_forward" }, to = key("KEY_B") }),
+		map("Toggle Landing Gear", { from = "orion2.t3_back", to = key("KEY_G") }),
+		map("Toggle Flight Assist", { to = key("KEY_F") }),
+		map("Toggle Radar", { to = key("KEY_R") }),
+		map("Toggle Night Vision", { to = key("KEY_N") }),
+		map("Toggle Navigation Lights", { to = joy_btn("BTN_TRIGGER_HAPPY6") }),
+		map("Toggle Engine", { from = "orion2.eng_dis", to = joy_btn("BTN_TRIGGER_HAPPY7") }),
+		map("Eject", { from = "orion2.jett", to = joy_btn("BTN_TRIGGER_HAPPY8") }),
 
 		-- =================================
 		-- 4. CAMERA, VIEW & TACTICAL MAP
 		-- =================================
-		action("Pan View", { from = "vkb_right.rx", to = axis_to_axis({ out = joy_axis("ABS_RX") }) }),
-		action("Tilt View", { from = "vkb_right.ry", to = axis_to_axis({ out = joy_axis("ABS_RY"), invert = true }) }),
-		action(
+		map("Pan View", { from = "vkb_right.rx", to = axis_to_axis({ out = joy_axis("ABS_RX") }) }),
+		map("Tilt View", { from = "vkb_right.ry", to = axis_to_axis({ out = joy_axis("ABS_RY"), invert = true }) }),
+		map(
 			"POV Hat X",
 			{ from = "vkb_right.hat0x", to = axis_to_axis({ out = joy_axis("ABS_HAT0X"), out_min = -1, out_max = 1 }) }
 		),
-		action(
+		map(
 			"POV Hat Y",
 			{ from = "vkb_right.hat0y", to = axis_to_axis({ out = joy_axis("ABS_HAT0Y"), out_min = -1, out_max = 1 }) }
 		),
-		action("Center View", { from = "vkb_right.hat0c", to = key("KEY_KP5") }),
-		action("Toggle Tactical Map", { to = key("KEY_M") }),
-		action("Switch View", { to = key("KEY_L") }),
-		action("Free Look", { to = joy_btn("BTN_TRIGGER_HAPPY9") }),
-		action("FOV Increase", { to = key("KEY_PAGEUP") }),
-		action("FOV Decrease", { to = key("KEY_PAGEDOWN") }),
-		action("Camera Jump / Jump Map", { to = joy_btn("BTN_TRIGGER_HAPPY10") }),
-		action("Open Radial Menu", { to = joy_btn("BTN_TRIGGER_HAPPY11") }),
-		action("Look At Target", { to = joy_btn("BTN_TRIGGER_HAPPY12") }),
-		action("Look At Enemy Aircraft", { to = joy_btn("BTN_TRIGGER_HAPPY13") }),
-		action("Jump to Enemy Aircraft", { to = joy_btn("BTN_TRIGGER_HAPPY14") }),
+		map("Center View", { from = "vkb_right.hat0c", to = key("KEY_KP5") }),
+		map("Toggle Tactical Map", { to = key("KEY_M") }),
+		map("Switch View", { to = key("KEY_L") }),
+		map("Free Look", { to = joy_btn("BTN_TRIGGER_HAPPY9") }),
+		map("FOV Increase", { to = key("KEY_PAGEUP") }),
+		map("FOV Decrease", { to = key("KEY_PAGEDOWN") }),
+		map("Camera Jump / Jump Map", { to = joy_btn("BTN_TRIGGER_HAPPY10") }),
+		map("Open Radial Menu", { to = joy_btn("BTN_TRIGGER_HAPPY11") }),
+		map("Look At Target", { to = joy_btn("BTN_TRIGGER_HAPPY12") }),
+		map("Look At Enemy Aircraft", { to = joy_btn("BTN_TRIGGER_HAPPY13") }),
+		map("Jump to Enemy Aircraft", { to = joy_btn("BTN_TRIGGER_HAPPY14") }),
 
 		-- =================================
 		-- 5. SESSION & UTILITY
 		-- =================================
-		action("Pause", { to = key("KEY_ESC") }),
-		action("Toggle Slow Motion", { to = key("KEY_COMMA") }),
-		action("Open Chat", { to = key("KEY_T") }),
+		map("Pause", { to = key("KEY_ESC") }),
+		map("Toggle Slow Motion", { to = key("KEY_COMMA") }),
+		map("Open Chat", { to = key("KEY_T") }),
 	},
 }
