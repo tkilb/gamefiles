@@ -37,10 +37,15 @@ return {
       -- Right Throttle (inverted)
       thr_r = axis_to_axis({ out = joy_axis("ABS_THROTTLE"), invert = true }),
 
-      -- VTOL Nozzles / Tilt: Master Safe selects 110 deg or 120 deg center curve on dial
+      -- VTOL Nozzles / Tilt (matches molten-gamepad axis_curve_switch(abs_rudder, 1.0, 0.264, 0.325, 0.0)):
+      --   Base / Master Safe UP   -> 110 deg VTOL (x=-1 -> 1.0, center detent x=0 -> 0.264, x=1 -> 0.0)
+      --   Master Safe DOWN        -> 120 deg VTOL (x=-1 -> 1.0, center detent x=0 -> 0.325, x=1 -> 0.0)
       master_safe_up   = shift("vtol_110"),
       master_safe_down = shift("vtol_120"),
-      dial             = axis_to_axis({ out = joy_axis("ABS_RUDDER") }),
+      dial             = axis_to_axis({
+        out = joy_axis("ABS_RUDDER"),
+        points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
+      }),
 
       -- Middle finger axis -> dual digital buttons
       m_axis = {
@@ -74,21 +79,21 @@ return {
   },
 
   layers = {
-    -- Master Safe UP -> 110 deg VTOL (center 90 deg = 0.264)
+    -- Master Safe UP -> 110 deg VTOL (center detent 90 deg = 0.264)
     vtol_110 = {
       orion2 = {
         dial = axis_to_axis({
           out = joy_axis("ABS_RUDDER"),
-          points = { { -1.0, -1.0 }, { 0.0, 0.264 }, { 1.0, 1.0 } },
+          points = { { -1.0, 1.0 }, { 0.0, 0.264 }, { 1.0, 0.0 } },
         }),
       },
     },
-    -- Master Safe DOWN -> 120 deg VTOL (center 90 deg = 0.325)
+    -- Master Safe DOWN -> 120 deg VTOL (center detent 90 deg = 0.325)
     vtol_120 = {
       orion2 = {
         dial = axis_to_axis({
           out = joy_axis("ABS_RUDDER"),
-          points = { { -1.0, -1.0 }, { 0.0, 0.325 }, { 1.0, 1.0 } },
+          points = { { -1.0, 1.0 }, { 0.0, 0.325 }, { 1.0, 0.0 } },
         }),
       },
     },
