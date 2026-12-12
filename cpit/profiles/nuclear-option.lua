@@ -61,11 +61,12 @@ return {
     },
 
     tlcm = {
-      -- Dual-pedal combined rudder (left -> -1.0, right -> +1.0 on ABS_RZ)
+      -- Dual-pedal combined rudder (inverted to match Nuclear Option yaw direction)
       combined_axis({
         neg = "left",
         pos = "right",
         out = joy_axis("ABS_RZ"),
+        invert = true,
         deadzone = 0.02,
       }),
       brake = todo("Analog Brake Axis", { out = key("KEY_B") }),
