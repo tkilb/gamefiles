@@ -27,12 +27,12 @@ return {
 		map("Yaw Rudder", {
 			neg = "tlcm.left",
 			pos = "tlcm.right",
-			to = combined_axis({ out = joy_axis("ABS_RZ"), invert = true, deadzone = 0.02 }),
+			to = combined_axis({ out = joy_axis("ABS_WHEEL"), invert = true, deadzone = 0.02 }),
 		}),
 		map("Throttle", {
 			from = "orion2.thr_r",
 			to = axis_to_axis({
-				out = joy_axis("ABS_THROTTLE"),
+				out = joy_axis("ABS_GAS"),
 				invert = true,
 				points = { { -1.0, -1.0 }, { -0.992, -1.0 }, { 1.0, 1.0 } }, -- 0.4% idle snap
 			}),
@@ -109,6 +109,8 @@ return {
 		-- =================================
 		map("Pan View", { from = "vkb_right.rx", to = axis_to_axis({ out = joy_axis("ABS_RX") }) }),
 		map("Tilt View", { from = "vkb_right.ry", to = axis_to_axis({ out = joy_axis("ABS_RY"), invert = true }) }),
+		map("Slew X (Orion2)", { from = "orion2.i_x", to = axis_to_axis({ out = joy_axis("ABS_Z"), deadzone = 0.05 }) }),
+		map("Slew Y (Orion2)", { from = "orion2.i_y", to = axis_to_axis({ out = joy_axis("ABS_RZ"), deadzone = 0.05 }) }),
 		map(
 			"POV Hat X",
 			{ from = "vkb_right.hat0x", to = axis_to_axis({ out = joy_axis("ABS_HAT0X"), out_min = -1, out_max = 1 }) }
