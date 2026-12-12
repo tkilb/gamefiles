@@ -34,8 +34,12 @@ return {
     },
 
     orion2 = {
-      -- Right Throttle (inverted)
-      thr_r = axis_to_axis({ out = joy_axis("ABS_THROTTLE"), invert = true }),
+      -- Right Throttle (inverted, 0.4% bottom deadzone so idle snaps cleanly to -1.0)
+      thr_r = axis_to_axis({
+        out = joy_axis("ABS_THROTTLE"),
+        invert = true,
+        points = { { -1.0, -1.0 }, { -0.992, -1.0 }, { 1.0, 1.0 } },
+      }),
 
       -- VTOL Nozzles / Tilt (matches molten-gamepad axis_curve_switch(abs_rudder, 1.0, 0.264, 0.325, 0.0)):
       --   Base / Master Safe UP   -> 110 deg VTOL (x=-1 -> 1.0, center detent x=0 -> 0.264, x=1 -> 0.0)
