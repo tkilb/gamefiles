@@ -20,7 +20,8 @@ maps:
   - name: Roll
     from: vkb_right.x
     to:
-      axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8 }
+      - axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8 }
+      - axis_to_signal: { threshold: 0.25, direction: both, out: signal:stick_override }
 
   - name: Roll Nudge Left
     from: orion2.hdg_minus
@@ -35,7 +36,8 @@ maps:
   - name: Pitch
     from: vkb_right.y
     to:
-      axis_to_axis: { out: joy_axis:ABS_Y, invert: true, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8 }
+      - axis_to_axis: { out: joy_axis:ABS_Y, invert: true, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8 }
+      - axis_to_signal: { threshold: 0.25, direction: both, out: signal:stick_override }
 
   - name: Yaw Rudder
     neg: tlcm.left

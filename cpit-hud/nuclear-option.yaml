@@ -79,6 +79,7 @@ axis_holds:
     target: 15.0                  # default cruise skim 15m ASL
     alt_target: 6.0               # deep skim 6m ASL (toggled via hdg_push)
     alt_target_signal: sea_skimmer_alt
+    disarm_signals: [stick_override]
     arm_min: 2.0
     arm_max: 200.0                # only allowed to arm at <= 200m
     disarm_above: 250.0
@@ -117,6 +118,7 @@ axis_holds:
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
     # target omitted -> latches current altitude on arm!
+    disarm_signals: [stick_override]
     arm_min: 30.0
     arm_max: 20000.0
     flare_gain: 0.20
