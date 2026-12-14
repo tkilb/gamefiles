@@ -22,6 +22,16 @@ maps:
     to:
       axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8 }
 
+  - name: Roll Nudge Left
+    from: orion2.hdg_minus
+    to:
+      btn_to_axis: { out: joy_axis:ABS_X, pressed: -5000, released: 0 }
+
+  - name: Roll Nudge Right
+    from: orion2.hdg_plus
+    to:
+      btn_to_axis: { out: joy_axis:ABS_X, pressed: 5000, released: 0 }
+
   - name: Pitch
     from: vkb_right.y
     to:
