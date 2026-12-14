@@ -71,6 +71,9 @@ axis_holds:
       w: 146
       h: 26
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
+    mask:
+      min_green: 120
+      green_dominance: 25
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
     target: 15.0                  # default cruise skim 15m ASL
