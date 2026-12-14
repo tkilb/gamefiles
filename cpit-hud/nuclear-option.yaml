@@ -58,7 +58,7 @@ axis_holds:
   sea_skimmer:
     signal: sea_skimmer
     axis: joy_axis:ABS_Y
-    invert: false                 # flip to true if positive ABS_Y pitches nose down
+    invert: true                  # positive ABS_Y pitches nose down in Nuclear Option
     value_region:                 # digital altimeter ASL (e.g. `17m`, `4.3m`)
       x: 2214
       y: 786
@@ -75,16 +75,16 @@ axis_holds:
     min_glyph_score: 0.50
     target: 10.0                  # hold 10m ASL
     arm_min: 2.0
-    arm_max: 100.0                # only allowed to arm at <= 100m
-    disarm_above: 150.0
-    flare_gain: 0.30              # proportional flare into 10m
+    arm_max: 200.0                # only allowed to arm at <= 200m
+    disarm_above: 250.0
+    flare_gain: 0.25              # proportional flare into 10m
     max_neg_rate: 12.0            # max descent rate (m/s)
     max_pos_rate: 18.0            # stronger climb recovery if below 10m
-    kp: 0.015
-    ki: 0.012
+    kp: 0.030
+    ki: 0.006
     min_output: -0.15             # hard nose-down stick clamp
     max_output: 0.25              # nose-up recovery stick clamp
     poll_hz: 20
     ttl_ms: 250                   # CPit deadman timeout
     max_value_jump: 25.0
-    max_bad_frames: 3
+    max_bad_frames: 12
