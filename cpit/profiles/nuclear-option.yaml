@@ -161,6 +161,7 @@ maps:
     to: signal:sea_skimmer_alt
 
   - name: Toggle Radar
+    from: orion2.t4
     to: key:KEY_R
 
   - name: Toggle Night Vision
