@@ -73,7 +73,9 @@ axis_holds:
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
-    target: 10.0                  # hold 10m ASL
+    target: 15.0                  # default cruise skim 15m ASL
+    alt_target: 6.0               # deep skim 6m ASL (toggled via hdg_push)
+    alt_target_signal: sea_skimmer_alt
     arm_min: 2.0
     arm_max: 200.0                # only allowed to arm at <= 200m
     disarm_above: 250.0
@@ -81,7 +83,7 @@ axis_holds:
     max_neg_rate: 12.0            # max descent rate (m/s)
     max_pos_rate: 18.0            # stronger climb recovery if below 10m
     kp: 0.030
-    ki: 0.006
+    ki: 0.008
     min_output: -0.15             # hard nose-down stick clamp
     max_output: 0.25              # nose-up recovery stick clamp
     poll_hz: 20

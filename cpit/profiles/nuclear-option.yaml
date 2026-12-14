@@ -150,6 +150,10 @@ maps:
     from: orion2.pitch_down
     to: signal:sea_skimmer
 
+  - name: Sea-Skimmer Deep Toggle
+    from: orion2.hdg_push
+    to: signal:sea_skimmer_alt
+
   - name: Toggle Radar
     to: key:KEY_R
 
