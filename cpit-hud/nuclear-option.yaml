@@ -53,3 +53,38 @@ signals:
   cm_jammer:
     want_state: radar_ecm
     deploy_on_hold: true
+
+axis_holds:
+  sea_skimmer:
+    signal: sea_skimmer
+    axis: joy_axis:ABS_Y
+    invert: false                 # flip to true if positive ABS_Y pitches nose down
+    value_region:                 # digital altimeter ASL (e.g. `17m`, `4.3m`)
+      x: 2214
+      y: 786
+      w: 100
+      h: 26
+    value_strip_suffix: 1         # strip trailing `m`
+    rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
+      x: 2214
+      y: 756
+      w: 146
+      h: 26
+    rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
+    glyphs_dir: templates/digits
+    min_glyph_score: 0.50
+    target: 10.0                  # hold 10m ASL
+    arm_min: 2.0
+    arm_max: 100.0                # only allowed to arm at <= 100m
+    disarm_above: 150.0
+    flare_gain: 0.30              # proportional flare into 10m
+    max_neg_rate: 12.0            # max descent rate (m/s)
+    max_pos_rate: 18.0            # stronger climb recovery if below 10m
+    kp: 0.015
+    ki: 0.012
+    min_output: -0.15             # hard nose-down stick clamp
+    max_output: 0.25              # nose-up recovery stick clamp
+    poll_hz: 20
+    ttl_ms: 250                   # CPit deadman timeout
+    max_value_jump: 25.0
+    max_bad_frames: 3

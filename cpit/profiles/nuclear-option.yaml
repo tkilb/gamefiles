@@ -136,6 +136,10 @@ maps:
   - name: Toggle Flight Assist
     to: key:KEY_F
 
+  - name: Sea-Skimmer Hold
+    from: orion2.pitch_down
+    to: signal:sea_skimmer
+
   - name: Toggle Radar
     to: key:KEY_R
 
