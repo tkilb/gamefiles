@@ -146,6 +146,10 @@ maps:
   - name: Toggle Flight Assist
     to: key:KEY_F
 
+  - name: Altitude Hold
+    from: orion2.pitch_up
+    to: signal:alt_hold
+
   - name: Sea-Skimmer Hold
     from: orion2.pitch_down
     to: signal:sea_skimmer

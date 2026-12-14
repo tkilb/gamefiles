@@ -94,3 +94,40 @@ axis_holds:
     max_value_jump: 25.0
     max_bad_frames: 12
     rearm_on_occlusion: true
+
+  alt_hold:
+    signal: alt_hold
+    axis: joy_axis:ABS_Y
+    invert: true
+    value_region:                 # digital altimeter ASL (wider for 4-5 digit altitudes)
+      x: 2214
+      y: 786
+      w: 120
+      h: 26
+    value_strip_suffix: 1         # strip trailing `m`
+    rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
+      x: 2214
+      y: 756
+      w: 146
+      h: 26
+    rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
+    mask:
+      min_green: 120
+      green_dominance: 25
+    glyphs_dir: templates/digits
+    min_glyph_score: 0.50
+    # target omitted -> latches current altitude on arm!
+    arm_min: 30.0
+    arm_max: 20000.0
+    flare_gain: 0.20
+    max_neg_rate: 15.0
+    max_pos_rate: 15.0
+    kp: 0.025
+    ki: 0.008
+    min_output: -0.20
+    max_output: 0.25
+    poll_hz: 20
+    ttl_ms: 250
+    max_value_jump: 40.0
+    max_bad_frames: 12
+    rearm_on_occlusion: true
