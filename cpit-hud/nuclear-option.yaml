@@ -166,15 +166,15 @@ axis_holds:
       h: 26
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
-      min_green: 120
-      green_dominance: 25
+      min_green: 150
+      green_dominance: 55
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
     arm_min: -5.0
     arm_max: 20000.0
     arm_axis_max: 0.80            # only arm at <= 90% of full throttle (-1.0..+1.0)
     disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
-    hold_below:                   # latch throttle to 0% idle if radar alt R[<=1.0m] for 3s
+    hold_below:                   # latch throttle to 0% idle if radar alt R[<=2.0m]
       region:
         x: 2214
         y: 813
@@ -182,18 +182,19 @@ axis_holds:
         h: 28
       strip_prefix: 2             # strip leading `R`, `[`
       strip_suffix: 2             # strip trailing `m`, `]`
-      threshold: 1.0
-      hold_ms: 3000
+      threshold: 2.0
+      hold_ms: 150                # ~3 frames (0.15s) to filter single-frame OCR glitches
       latch_axis_value: -1.0
-    flare_gain: 0.35              # corrects altitude drift smoothly back to latched ASL
-    max_neg_rate: 6.0
-    max_pos_rate: 8.0
-    kp: 0.045
+      min_floor: 40.0             # keep >= R[40m] over rising terrain when hover engaged >= 40m
+    flare_gain: 0.45              # punchy climb recovery without turbine-lag overshoot
+    max_neg_rate: 2.5             # gentle settle when above latched ASL
+    max_pos_rate: 10.0            # aggressive climb recovery when below latched ASL
+    kp: 0.065
     ki: 0.025
-    min_output: -0.60             # up to -30% throttle authority
-    max_output: 0.60              # up to +30% throttle authority
+    min_output: -0.45             # gentle throttle pull-back (no dumping off a cliff)
+    max_output: 1.00              # full power authority to arrest a sink
     poll_hz: 20
-    ttl_ms: 250
+    ttl_ms: 500
     max_value_jump: 40.0
-    max_bad_frames: 12
+    max_bad_frames: 20
     rearm_on_occlusion: false     # only Panel LTS controls can re-arm
