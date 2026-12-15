@@ -71,7 +71,7 @@ maps:
     to:
       axis_to_axis:
         out: joy_axis:ABS_RUDDER
-        points: [[-1.0, 1.0], [0.0, 0.264], [1.0, 0.0]]
+        points: [[-1.0, 1.0], [0.0, 0.182], [1.0, 0.0]]
 
   - name: VTOL Nozzles (110 deg Layer)
     layer: vtol_110
@@ -79,7 +79,7 @@ maps:
     to:
       axis_to_axis:
         out: joy_axis:ABS_RUDDER
-        points: [[-1.0, 1.0], [0.0, 0.264], [1.0, 0.0]]
+        points: [[-1.0, 1.0], [0.0, 0.182], [1.0, 0.0]]
 
   - name: VTOL Nozzles (120 deg Layer)
     layer: vtol_120
@@ -87,7 +87,7 @@ maps:
     to:
       axis_to_axis:
         out: joy_axis:ABS_RUDDER
-        points: [[-1.0, 1.0], [0.0, 0.325], [1.0, 0.0]]
+        points: [[-1.0, 1.0], [0.0, 0.250], [1.0, 0.0]]
 
   - name: Axis Modifier
     to: joy_btn:BTN_TRIGGER_HAPPY1
