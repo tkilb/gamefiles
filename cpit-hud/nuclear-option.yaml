@@ -54,6 +54,17 @@ signals:
   cm_jammer:
     want_state: radar_ecm
     deploy_on_hold: true
+    return_to:
+      state: ir_flares
+      ready_region:               # rightmost tip of the capacitor bar (3840x1600)
+        x: 3824
+        y: 165
+        w: 12
+        h: 10
+      min_fill_ratio: 0.70
+      poll_ms: 250
+      confirm_checks: 3
+      max_wait_ms: 30000
 
 axis_holds:
   sea_skimmer:
