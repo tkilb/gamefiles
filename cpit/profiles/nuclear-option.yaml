@@ -160,17 +160,17 @@ maps:
     from: orion2.hdg_push
     to: signal:sea_skimmer_alt
 
-  - name: VTOL Hover Hold (0 m/s)
+  - name: VTOL AFCS Hold / RADALT 40m (2x)
     from: orion2.panel_lts_push
-    to: signal:vtol_hover_hold
+    to: signal:afcs_hold
 
-  - name: VTOL Hover Descend (-2 m/s)
+  - name: VTOL AFCS VSI Step Down
     from: orion2.panel_lts_minus
-    to: signal:vtol_hover_down
+    to: signal:afcs_vsi_down
 
-  - name: VTOL Hover Climb (+2 m/s)
+  - name: VTOL AFCS VSI Step Up
     from: orion2.panel_lts_plus
-    to: signal:vtol_hover_up
+    to: signal:afcs_vsi_up
 
   - name: Toggle Radar
     from: orion2.t4

@@ -146,11 +146,46 @@ axis_holds:
     max_bad_frames: 12
     rearm_on_occlusion: true
 
-  vtol_hover:
+  # ===========================================================================
+  # VTOL AFCS — Automatic Flight Control System (Hover / VSI / RADALT Hold)
+  # (`orion2` Panel LTS encoder -> `ABS_THROTTLE`)
+  # ---------------------------------------------------------------------------
+  # Controls (all Panel LTS inputs are idempotent; never toggle off on repeat):
+  #   - Single Push (`panel_lts_push` -> `afcs_hold`):
+  #       Direct best-effort 0.0 m/s VSI hold (damped PID on vertical speed).
+  #   - Double Push (`panel_lts_push` x2 within 400ms):
+  #       Engages RADALT Hold at R[40m] AGL (climbs if below 40m, descends if
+  #       above 40m—including gentle descent from above radar ceiling—and
+  #       terrain-follows at 40m AGL).
+  #   - Dial Minus / Plus (`afcs_vsi_down` / `afcs_vsi_up`):
+  #       Steps vertical speed through: -4, -2, -1, 0, +2, +4, +6 m/s.
+  #       From off, minus starts at -1 m/s and plus starts at +2 m/s.
+  #       Positive climb modes latch the starting ASL altitude as a floor so
+  #       maneuvers never dip below where the climb began.
+  #
+  # Safety & Disengagement:
+  #   - Arming Gate: only arms when physical throttle is in 0%..=80% (-1.00..=+0.60);
+  #       full 0%..=100% virtual throttle authority from anywhere in that range.
+  #   - Manual Breakout: moving physical throttle >= 5% (delta >= 0.10) from
+  #       its armed position immediately hard-disarms and zeroes the offset
+  #       with no auto-rearm. Only Panel LTS inputs can re-engage AFCS.
+  #   - Touchdown Idle Cut: holding R[<=2.0m] AGL for 150ms (when not climbing
+  #       or in RADALT 40m) latches virtual throttle to 0% idle (-1.0) with warm
+  #       engines until you move physical throttle >= 5% or click Panel LTS.
+  #   - Tuning: PID with vertical acceleration damping (`kd: 0.045`), asymmetric
+  #       rates (+10 / -2.5 m/s), 10 Hz 3-region union capture.
+  # ===========================================================================
+  vtol_afcs:
     mode_signals:
-      vtol_hover_hold: latch      # panel_lts_push: latch & hold current ASL altitude
-      vtol_hover_down: -2.0       # panel_lts_minus: -2 m/s descent
-      vtol_hover_up: 2.0          # panel_lts_plus: +2 m/s climb
+      afcs_hold: 0.0              # single push: direct best-effort 0.0 m/s VSI hold
+    rate_steps:
+      minus_signal: afcs_vsi_down
+      plus_signal: afcs_vsi_up
+      steps: [-4.0, -2.0, -1.0, 0.0, 2.0, 4.0, 6.0]
+    double_tap:
+      signal: afcs_hold           # double push within 400ms: RADALT Hold at R[40m] AGL
+      window_ms: 400
+      monitor_target: 40.0
     axis: joy_axis:ABS_THROTTLE
     invert: false                 # positive ABS_THROTTLE increases thrust/climb
     value_region:                 # digital altimeter ASL (latched on `latch` hover mode)
@@ -166,13 +201,14 @@ axis_holds:
       h: 26
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
-      min_green: 150
-      green_dominance: 55
+      min_green: 140
+      green_dominance: 40
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
     arm_min: -5.0
     arm_max: 20000.0
-    arm_axis_max: 0.80            # only arm at <= 90% of full throttle (-1.0..+1.0)
+    arm_axis_min: -1.00           # allow arming down to 0% throttle (-1.0..+1.0)
+    arm_axis_max: 0.60            # only arm at <= 80% of full throttle (-1.0..+1.0)
     disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
     hold_below:                   # latch throttle to 0% idle if radar alt R[<=2.0m]
       region:
@@ -186,15 +222,16 @@ axis_holds:
       hold_ms: 150                # ~3 frames (0.15s) to filter single-frame OCR glitches
       latch_axis_value: -1.0
       min_floor: 40.0             # keep >= R[40m] over rising terrain when hover engaged >= 40m
-    flare_gain: 0.45              # punchy climb recovery without turbine-lag overshoot
+    flare_gain: 0.30              # smooth altitude flare without exciting turbine lag
     max_neg_rate: 2.5             # gentle settle when above latched ASL
     max_pos_rate: 10.0            # aggressive climb recovery when below latched ASL
-    kp: 0.065
-    ki: 0.025
-    min_output: -0.45             # gentle throttle pull-back (no dumping off a cliff)
-    max_output: 1.00              # full power authority to arrest a sink
-    poll_hz: 20
+    kp: 0.085                     # snappy immediate catch without heavy integral windup
+    ki: 0.008                     # slow trim integral (prevents dive-recovery windup bobbing)
+    kd: 0.045                     # vertical acceleration damping (kills overshoot before crossing 0 m/s)
+    min_output: -2.00             # full 0%..=100% authority (auto-bounded to [-1-base, +1-base])
+    max_output: 2.00
+    poll_hz: 10                   # 10 Hz single union-capture (4x fewer screencopy calls)
     ttl_ms: 500
     max_value_jump: 40.0
-    max_bad_frames: 20
-    rearm_on_occlusion: false     # only Panel LTS controls can re-arm
+    max_bad_frames: 20            # 2.0s at 10 Hz
+    rearm_on_occlusion: true      # auto-rearm after panning view; 5% throttle move still hard-disarms
