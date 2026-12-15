@@ -160,6 +160,18 @@ maps:
     from: orion2.hdg_push
     to: signal:sea_skimmer_alt
 
+  - name: VTOL Hover Hold (0 m/s)
+    from: orion2.panel_lts_push
+    to: signal:vtol_hover_hold
+
+  - name: VTOL Hover Descend (-2 m/s)
+    from: orion2.panel_lts_minus
+    to: signal:vtol_hover_down
+
+  - name: VTOL Hover Climb (+2 m/s)
+    from: orion2.panel_lts_plus
+    to: signal:vtol_hover_up
+
   - name: Toggle Radar
     from: orion2.t4
     to: key:KEY_R

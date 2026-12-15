@@ -145,3 +145,36 @@ axis_holds:
     max_value_jump: 40.0
     max_bad_frames: 12
     rearm_on_occlusion: true
+
+  vtol_hover:
+    mode_signals:
+      vtol_hover_hold: 0.0        # panel_lts_push: hold 0 m/s VSI
+      vtol_hover_down: -2.0       # panel_lts_minus: -2 m/s descent
+      vtol_hover_up: 2.0          # panel_lts_plus: +2 m/s climb
+    axis: joy_axis:ABS_THROTTLE
+    invert: false                 # positive ABS_THROTTLE increases thrust/climb
+    direct_rate: true             # value_region is VSI directly
+    value_region:                 # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
+      x: 2214
+      y: 756
+      w: 146
+      h: 26
+    value_strip_suffix: 3         # strip trailing `m`, `/`, `s`
+    mask:
+      min_green: 120
+      green_dominance: 25
+    glyphs_dir: templates/digits
+    min_glyph_score: 0.50
+    arm_min: -50.0
+    arm_max: 50.0
+    arm_axis_max: 0.80            # only arm at <= 90% of full throttle (-1.0..+1.0)
+    disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
+    kp: 0.045
+    ki: 0.025
+    min_output: -0.60             # up to -30% throttle authority
+    max_output: 0.60              # up to +30% throttle authority
+    poll_hz: 20
+    ttl_ms: 250
+    max_value_jump: 15.0
+    max_bad_frames: 12
+    rearm_on_occlusion: false     # only Panel LTS controls can re-arm
