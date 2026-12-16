@@ -164,8 +164,8 @@ axis_holds:
   #       maneuvers never dip below where the climb began.
   #
   # Safety & Disengagement:
-  #   - Arming Gate: only arms when physical throttle is in 0%..=80% (-1.00..=+0.60);
-  #       full 0%..=100% virtual throttle authority from anywhere in that range.
+  #   - Throttle Authority: no throttle arming gate; full 0%..=100% virtual
+  #       throttle authority from any physical throttle position.
   #   - Manual Breakout: moving physical throttle >= 5% (delta >= 0.10) from
   #       its armed position immediately hard-disarms and zeroes the offset
   #       with no auto-rearm. Only Panel LTS inputs can re-engage AFCS.
@@ -207,8 +207,6 @@ axis_holds:
     min_glyph_score: 0.50
     arm_min: -5.0
     arm_max: 20000.0
-    arm_axis_min: -1.00           # allow arming down to 0% throttle (-1.0..+1.0)
-    arm_axis_max: 0.60            # only arm at <= 80% of full throttle (-1.0..+1.0)
     disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
     hold_below:                   # latch throttle to 0% idle if radar alt R[<=2.0m]
       region:
