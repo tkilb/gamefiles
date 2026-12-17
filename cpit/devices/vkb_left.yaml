@@ -1,8 +1,11 @@
 # Real hardware device map for VKBsim Gladiator EVO L (left stick)
-# Hardware: "VKB-Sim (C) Alex Oz 2023  VKBsim Gladiator EVO L  "
+# Hardware: Vendor=231d Product=0201 ("VKB-Sim (C) Alex Oz 2023  VKBsim Gladiator EVO L  ")
+# Firmware: 100% linear response with zero hardware deadzone; CPit owns all deadzones and curves.
 
 id: vkb_left
 match:
+  vendor: 0x231d
+  product: 0x0201
   name: "VKB-Sim (C) Alex Oz 2023  VKBsim Gladiator EVO L  "
 grab: true
 aliases:
@@ -26,6 +29,9 @@ aliases:
   # Thumb buttons
   th1: BTN_THUMB2
   th2: BTN_TRIGGER_HAPPY4
+
+  # Hat0 center click
+  hat0c: KEY(717) # BTN_TRIGGER_HAPPY14
 
   # Hat1 (5-way)
   hat1u: BTN_PINKIE
