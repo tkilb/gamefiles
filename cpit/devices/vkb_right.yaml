@@ -1,5 +1,6 @@
 # Real hardware device map for VKBsim Gladiator EVO R (right stick)
 # Hardware: Vendor=231d Product=0200 ("VKB-Sim (C) Alex Oz 2023  VKBsim Gladiator EVO R  ")
+# Firmware: 100% linear response with zero hardware deadzone; CPit owns all deadzones and curves.
 
 id: vkb_right
 match:

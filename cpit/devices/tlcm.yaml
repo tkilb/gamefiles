@@ -1,5 +1,12 @@
 # Real hardware device map for Thrustmaster T-LCM Sim Pedals
 # Hardware: Vendor=044f Product=b371 ("Thrustmaster Sim Pedals")
+#
+# Physical layout (left to right), live-verified in MW5:
+#   Left pedal   (Clutch)      -> ABS_Y  (alias: clutch; legacy alias: right)
+#   Middle pedal (Brake, load) -> ABS_Z  (alias: brake)
+#   Right pedal  (Gas / Accel) -> ABS_X  (alias: gas;    legacy alias: left)
+# Note: legacy `left`/`right` aliases are intentionally preserved for older profiles
+# (e.g., nuclear-option.yaml compensates with `invert: true`). Prefer `clutch`/`brake`/`gas`.
 
 id: tlcm
 match:
@@ -8,6 +15,9 @@ match:
   name: "Thrustmaster Sim Pedals"
 grab: true
 aliases:
+  clutch: ABS_Y
+  brake: ABS_Z
+  gas: ABS_X
+  # Legacy aliases (swapped vs physical side — kept for backwards compatibility)
   left: ABS_X
   right: ABS_Y
-  brake: ABS_Z
