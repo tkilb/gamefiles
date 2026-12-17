@@ -72,15 +72,15 @@ axis_holds:
     axis: joy_axis:ABS_Y
     invert: true                  # positive ABS_Y pitches nose down in Nuclear Option
     value_region:                 # digital altimeter ASL (e.g. `17m`, `4.3m`)
-      x: 2162
+      x: 2204
       y: 743
-      w: 185
+      w: 145
       h: 28
     value_strip_suffix: 1         # strip trailing `m`
     rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
-      x: 2162
+      x: 2204
       y: 709
-      w: 205
+      w: 160
       h: 28
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
@@ -114,15 +114,15 @@ axis_holds:
     axis: joy_axis:ABS_Y
     invert: true
     value_region:                 # digital altimeter ASL (wider for 4-5 digit altitudes)
-      x: 2162
+      x: 2204
       y: 743
-      w: 185
+      w: 145
       h: 28
     value_strip_suffix: 1         # strip trailing `m`
     rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
-      x: 2162
+      x: 2204
       y: 709
-      w: 205
+      w: 160
       h: 28
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
@@ -155,7 +155,7 @@ axis_holds:
   # Controls (all Panel LTS inputs are idempotent; never toggle off on repeat):
   #   - Single Push (`panel_lts_push` -> `afcs_hold`):
   #       Direct best-effort 0.0 m/s VSI hold (damped PID on vertical speed).
-  #   - Double Push (`panel_lts_push` x2 within 400ms):
+  #   - Double Push (`panel_lts_push` x2 within 600ms):
   #       Engages RADALT Hold at R[40m] AGL (climbs if below 40m, descends if
   #       above 40m—including gentle descent from above radar ceiling—and
   #       terrain-follows at 40m AGL).
@@ -185,21 +185,21 @@ axis_holds:
       plus_signal: afcs_vsi_up
       steps: [-4.0, -2.0, -1.0, 0.0, 2.0, 4.0, 6.0]
     double_tap:
-      signal: afcs_hold           # double push within 400ms: RADALT Hold at R[40m] AGL
-      window_ms: 400
+      signal: afcs_hold           # double push within 600ms: RADALT Hold at R[40m] AGL
+      window_ms: 600
       monitor_target: 40.0
     axis: joy_axis:ABS_THROTTLE
     invert: false                 # positive ABS_THROTTLE increases thrust/climb
     value_region:                 # digital altimeter ASL (latched on `latch` hover mode)
-      x: 2162
+      x: 2204
       y: 743
-      w: 185
+      w: 145
       h: 28
     value_strip_suffix: 1         # strip trailing `m`
     rate_region:                  # VSI readout (inner loop + direct -2/+2 m/s modes)
-      x: 2162
+      x: 2204
       y: 709
-      w: 205
+      w: 160
       h: 28
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
@@ -213,9 +213,9 @@ axis_holds:
     disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
     hold_below:                   # latch throttle to 0% idle if radar alt R[<=2.0m]
       region:
-        x: 2162
+        x: 2204
         y: 779
-        w: 195
+        w: 155
         h: 30
       strip_prefix: 2             # strip leading `R`, `[`
       strip_suffix: 2             # strip trailing `m`, `]`
