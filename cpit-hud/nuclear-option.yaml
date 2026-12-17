@@ -57,7 +57,7 @@ signals:
     return_to:
       state: ir_flares
       ready_region:               # very rightmost 4px tip of the capacitor bar (3840x1600)
-        x: 3836
+        x: 3835
         y: 168
         w: 4
         h: 5
@@ -72,20 +72,21 @@ axis_holds:
     axis: joy_axis:ABS_Y
     invert: true                  # positive ABS_Y pitches nose down in Nuclear Option
     value_region:                 # digital altimeter ASL (e.g. `17m`, `4.3m`)
-      x: 2214
-      y: 786
-      w: 100
-      h: 26
+      x: 2162
+      y: 743
+      w: 185
+      h: 28
     value_strip_suffix: 1         # strip trailing `m`
     rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
-      x: 2214
-      y: 756
-      w: 146
-      h: 26
+      x: 2162
+      y: 709
+      w: 205
+      h: 28
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
-      min_green: 120
-      green_dominance: 25
+      min_green: 185
+      green_dominance: 10
+    search_y_margin: 220
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
     target: 15.0                  # default cruise skim 15m ASL
@@ -113,20 +114,21 @@ axis_holds:
     axis: joy_axis:ABS_Y
     invert: true
     value_region:                 # digital altimeter ASL (wider for 4-5 digit altitudes)
-      x: 2214
-      y: 786
-      w: 120
-      h: 26
+      x: 2162
+      y: 743
+      w: 185
+      h: 28
     value_strip_suffix: 1         # strip trailing `m`
     rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
-      x: 2214
-      y: 756
-      w: 146
-      h: 26
+      x: 2162
+      y: 709
+      w: 205
+      h: 28
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
-      min_green: 120
-      green_dominance: 25
+      min_green: 185
+      green_dominance: 10
+    search_y_margin: 220
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
     # target omitted -> latches current altitude on arm!
@@ -189,20 +191,21 @@ axis_holds:
     axis: joy_axis:ABS_THROTTLE
     invert: false                 # positive ABS_THROTTLE increases thrust/climb
     value_region:                 # digital altimeter ASL (latched on `latch` hover mode)
-      x: 2214
-      y: 786
-      w: 120
-      h: 26
+      x: 2162
+      y: 743
+      w: 185
+      h: 28
     value_strip_suffix: 1         # strip trailing `m`
     rate_region:                  # VSI readout (inner loop + direct -2/+2 m/s modes)
-      x: 2214
-      y: 756
-      w: 146
-      h: 26
+      x: 2162
+      y: 709
+      w: 205
+      h: 28
     rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
     mask:
-      min_green: 140
-      green_dominance: 40
+      min_green: 185
+      green_dominance: 10
+    search_y_margin: 220
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
     arm_min: -5.0
@@ -210,10 +213,10 @@ axis_holds:
     disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
     hold_below:                   # latch throttle to 0% idle if radar alt R[<=2.0m]
       region:
-        x: 2214
-        y: 813
-        w: 130
-        h: 28
+        x: 2162
+        y: 779
+        w: 195
+        h: 30
       strip_prefix: 2             # strip leading `R`, `[`
       strip_suffix: 2             # strip trailing `m`, `]`
       threshold: 2.0
@@ -233,3 +236,4 @@ axis_holds:
     max_value_jump: 40.0
     max_bad_frames: 20            # 2.0s at 10 Hz
     rearm_on_occlusion: true      # auto-rearm after panning view; 5% throttle move still hard-disarms
+    failsafe_axis_value: 0.80     # crash-safety: hold 90% throttle (+0.80) on OCR/arm failure until recovery or >=5% manual throttle move
