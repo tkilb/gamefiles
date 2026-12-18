@@ -20,8 +20,15 @@ maps:
   - name: Roll
     from: vkb_right.x
     to:
-      - axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8 }
-      - axis_to_signal: { threshold: 0.25, direction: both, out: signal:stick_override }
+      - axis_to_axis:
+          {
+            out: joy_axis:ABS_X,
+            deadzone: 0.02,
+            outer_deadzone: 0.99,
+            curve: 1.8,
+          }
+      - axis_to_signal:
+          { threshold: 0.25, direction: both, out: signal:stick_override }
 
   - name: Roll Nudge Left
     from: orion2.hdg_minus
@@ -36,8 +43,16 @@ maps:
   - name: Pitch
     from: vkb_right.y
     to:
-      - axis_to_axis: { out: joy_axis:ABS_Y, invert: true, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8 }
-      - axis_to_signal: { threshold: 0.25, direction: both, out: signal:stick_override }
+      - axis_to_axis:
+          {
+            out: joy_axis:ABS_Y,
+            invert: true,
+            deadzone: 0.02,
+            outer_deadzone: 0.99,
+            curve: 1.8,
+          }
+      - axis_to_signal:
+          { threshold: 0.25, direction: both, out: signal:stick_override }
 
   - name: Yaw Rudder
     neg: tlcm.left
@@ -103,14 +118,6 @@ maps:
     from: vkb_right.t1b
     to: joy_btn:1
 
-  - name: Target Select
-    from: [orion2.r, vkb_right.t2a]
-    to: key:KEY_ENTER
-
-  - name: Target Cancel
-    from: [orion2.p2, vkb_right.t2b]
-    to: key:KEY_BACKSPACE
-
   - name: Next Weapon
     from: vkb_right.hat1r
     to: key:KEY_TAB
@@ -134,18 +141,35 @@ maps:
     from: orion2.t2_up
     to: key:KEY_V
 
+  - name: Combat Mode A/A (NOXMFD)
+    from: orion2.a_a
+    to: signal:combat_aa
+
+  - name: Combat Mode A/G (NOXMFD)
+    from: orion2.a_g
+    to: signal:combat_ag
+
   # =================================
   # 3. AIRCRAFT SYSTEMS
   # =================================
   - name: Activate Brake
-    from: [orion2.t2_down, orion2.t3_forward]
+    from: [orion2.t2_down, orion2.t3_forward, orion2.park_brk_down]
     to: key:KEY_B
 
   - name: Toggle Landing Gear
     from: orion2.t3_back
     to: key:KEY_G
 
+  - name: Landing Gear Up
+    from: orion2.ldg_gear_up
+    to: signal:gear_up
+
+  - name: Landing Gear Down
+    from: orion2.ldg_gear_down
+    to: signal:gear_down
+
   - name: Toggle Flight Assist
+    from: orion2.r
     to: key:KEY_F
 
   - name: Altitude Hold
@@ -196,12 +220,25 @@ maps:
   - name: Pan View
     from: vkb_right.rx
     to:
-      axis_to_axis: { out: joy_axis:ABS_RX, deadzone: 0.15, outer_deadzone: 0.97, curve: 1.75 }
+      axis_to_axis:
+        {
+          out: joy_axis:ABS_RX,
+          deadzone: 0.15,
+          outer_deadzone: 0.97,
+          curve: 1.75,
+        }
 
   - name: Tilt View
     from: vkb_right.ry
     to:
-      axis_to_axis: { out: joy_axis:ABS_RY, invert: true, deadzone: 0.15, outer_deadzone: 0.97, curve: 1.75 }
+      axis_to_axis:
+        {
+          out: joy_axis:ABS_RY,
+          invert: true,
+          deadzone: 0.15,
+          outer_deadzone: 0.97,
+          curve: 1.75,
+        }
 
   - name: Slew X (Orion2 Arrows)
     from: orion2.i_x
@@ -236,7 +273,13 @@ maps:
   - name: Zoom
     from: orion2.m_axis
     to:
-      axis_to_rel: { out: mouse_rel:REL_WHEEL, deadzone: 0.15, sensitivity: 1.5, tick_ms: 60 }
+      axis_to_rel:
+        {
+          out: mouse_rel:REL_WHEEL,
+          deadzone: 0.15,
+          sensitivity: 1.5,
+          tick_ms: 60,
+        }
 
   - name: Switch View
     to: key:KEY_L

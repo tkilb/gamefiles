@@ -22,6 +22,35 @@
 profile: nuclear-option
 window_relative: true
 
+# Local HTTP SSE telemetry (NOXMFD) — eliminates screen capture for axis_holds when
+# connected, automatically falling back to grim HUD OCR if disconnected/stale.
+telemetry:
+  url: http://127.0.0.1:5005/stream
+  active_field: missionRunning
+  stale_ms: 1000
+
+telemetry_leds:
+  - target: orion2.a-a
+    field: combatMode
+    equals: "aa"
+  - target: orion2.a-g
+    field: combatMode
+    equals: "ag"
+
+http_commands:
+  combat_aa:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "combat-mode.set", group: "aa" }
+    toggle_field: combatMode
+    toggle_when_equals: "aa"
+    toggle_body: { cmd: "combat-mode.set", group: "all" }
+  combat_ag:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "combat-mode.set", group: "ag" }
+    toggle_field: combatMode
+    toggle_when_equals: "ag"
+    toggle_body: { cmd: "combat-mode.set", group: "all" }
+
 # Upper-right CM label strip ("IR Flares" / "Radar ECM") on 3840x1600.
 # Adjust x,y,w,h if your resolution or HUD scale differs.
 region:
@@ -40,12 +69,16 @@ min_score: 0.45
 cycle_key: key:KEY_V
 deploy_key: key:KEY_X
 tap_ms: 40
-switch_wait_ms: 120
+switch_wait_ms: 200
 max_cycles: 2
 
 states:
   ir_flares: templates/ir_flares.ppm
   radar_ecm: templates/radar_ecm.ppm
+state_field: cmCat
+state_values:
+  ir_flares: "1"
+  radar_ecm: "2"
 
 signals:
   cm_flares:
@@ -56,21 +89,47 @@ signals:
     deploy_on_hold: true
     return_to:
       state: ir_flares
+      ready_field: ewKJ
+      ready_max_field: ewKJMax
       ready_region:               # very rightmost 4px tip of the capacitor bar (3840x1600)
         x: 3835
         y: 168
         w: 4
         h: 5
-      min_fill_ratio: 0.95
+      min_fill_ratio: 0.999
       poll_ms: 250
       confirm_checks: 3
       max_wait_ms: 30000
+
+state_syncs:
+  landing_gear:
+    region: { x: 0, y: 0, w: 1, h: 1 }
+    cycle_key: key:KEY_G
+    tap_ms: 40
+    switch_wait_ms: 200
+    max_cycles: 1
+    state_field: gear
+    state_values:
+      gear_down: "down"
+      gear_up: "up"
+    reconcile:
+      poll_ms: 2000
+      cooldown_ms: 2500
+    signals:
+      gear_down:
+        want_state: gear_down
+        deploy_on_hold: false
+      gear_up:
+        want_state: gear_up
+        deploy_on_hold: false
 
 axis_holds:
   sea_skimmer:
     signal: sea_skimmer
     axis: joy_axis:ABS_Y
     invert: true                  # positive ABS_Y pitches nose down in Nuclear Option
+    value_field: world.y
+    rate_field: att.vs
     value_region:                 # digital altimeter ASL (e.g. `17m`, `4.3m`)
       x: 2204
       y: 743
@@ -113,6 +172,8 @@ axis_holds:
     signal: alt_hold
     axis: joy_axis:ABS_Y
     invert: true
+    value_field: world.y
+    rate_field: att.vs
     value_region:                 # digital altimeter ASL (wider for 4-5 digit altitudes)
       x: 2204
       y: 743
@@ -190,6 +251,8 @@ axis_holds:
       monitor_target: 40.0
     axis: joy_axis:ABS_THROTTLE
     invert: false                 # positive ABS_THROTTLE increases thrust/climb
+    value_field: world.y
+    rate_field: att.vs
     value_region:                 # digital altimeter ASL (latched on `latch` hover mode)
       x: 2204
       y: 743
@@ -212,6 +275,7 @@ axis_holds:
     arm_max: 20000.0
     disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
     hold_below:                   # latch throttle to 0% idle if radar alt R[<=2.0m]
+      field: agl
       region:
         x: 2204
         y: 779
