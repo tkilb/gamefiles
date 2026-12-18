@@ -20,12 +20,12 @@ maps:
   - name: Torso Yaw (Right Stick X)
     from: vkb_right.x
     to:
-      axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.02, out_min: 0, out_max: 32767 }
+      axis_to_axis: { out: joy_axis:ABS_X, deadzone: 0.02, outer_deadzone: 0.99, curve: 1.8, out_min: 0, out_max: 32767 }
 
   - name: Torso Pitch (Right Stick Y)
     from: vkb_right.y
     to:
-      axis_to_axis: { out: joy_axis:ABS_Y, deadzone: 0.02, out_min: 0, out_max: 32767 }
+      axis_to_axis: { out: joy_axis:ABS_Y, deadzone: 0.02, outer_deadzone: 0.99, curve: 2.0, sensitivity: 0.7, out_min: 0, out_max: 32767 }
 
   - name: Leg Turn (Left Stick X)
     from: vkb_left.x

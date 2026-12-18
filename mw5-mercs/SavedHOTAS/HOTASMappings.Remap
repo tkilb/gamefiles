@@ -3,7 +3,7 @@ NAME: CPit V-Joystick
 VID: 0x1D6B
 PID: 0xC003
 
-AXIS: InAxis=HOTAS_XAxis, OutAxis=Joystick_Axis1, Invert=FALSE, Offset=-0.25, DeadZoneMin=-0.01, DeadZoneMax=0.01, MapToDeadZone=FALSE
-AXIS: InAxis=HOTAS_YAxis, OutAxis=Joystick_Axis2, Invert=FALSE, Offset=-0.25, DeadZoneMin=-0.01, DeadZoneMax=0.01, MapToDeadZone=FALSE
-AXIS: InAxis=HOTAS_RZAxis, OutAxis=Joystick_Axis3, Invert=FALSE, Offset=-0.25, DeadZoneMin=-0.01, DeadZoneMax=0.01, MapToDeadZone=FALSE
-AXIS: InAxis=HOTAS_ZAxis, OutAxis=Throttle_Axis1, Invert=FALSE, Offset=-0.25, DeadZoneMin=-0.01, DeadZoneMax=0.01, MapToDeadZone=FALSE
+AXIS: InAxis=HOTAS_XAxis, OutAxis=Joystick_Axis1, Invert=FALSE, Offset=-0.25, DeadZoneMin=0.0, DeadZoneMax=0.0, MapToDeadZone=FALSE
+AXIS: InAxis=HOTAS_YAxis, OutAxis=Joystick_Axis2, Invert=FALSE, Offset=-0.25, DeadZoneMin=0.0, DeadZoneMax=0.0, MapToDeadZone=FALSE
+AXIS: InAxis=HOTAS_RZAxis, OutAxis=Joystick_Axis3, Invert=FALSE, Offset=-0.25, DeadZoneMin=0.0, DeadZoneMax=0.0, MapToDeadZone=FALSE
+AXIS: InAxis=HOTAS_ZAxis, OutAxis=Throttle_Axis1, Invert=FALSE, Offset=-0.25, DeadZoneMin=0.0, DeadZoneMax=0.0, MapToDeadZone=FALSE
