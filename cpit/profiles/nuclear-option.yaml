@@ -209,6 +209,14 @@ maps:
     from: orion2.t4
     to: key:KEY_R
 
+  - name: Radar On (Pinkie Forward, NOXMFD)
+    from: orion2.p1_forward
+    to: signal:radar_on
+
+  - name: Radar Off (Pinkie Center/Back, NOXMFD)
+    from: [orion2.p1_center, orion2.p1_back]
+    to: signal:radar_off
+
   - name: Toggle Night Vision
     to: key:KEY_N
 
