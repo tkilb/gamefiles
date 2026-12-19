@@ -12,6 +12,7 @@ virtual_devices:
 
 companions:
   - [~/bin/cpit-hud, run, --config, ~/.config/cpit-hud/nuclear-option.yaml]
+  - [~/bin/cpit-tablet-mfd, --host, 192.168.0.26]
 
 maps:
   # =================================
@@ -118,6 +119,14 @@ maps:
     from: vkb_right.t1b
     to: joy_btn:1
 
+  - name: Target Select
+    from: vkb_right.t2a
+    to: key:KEY_ENTER
+
+  - name: Target Cancel
+    from: [orion2.p2, vkb_right.t2b]
+    to: key:KEY_BACKSPACE
+
   - name: Next Weapon
     from: vkb_right.hat1r
     to: key:KEY_TAB
@@ -154,7 +163,7 @@ maps:
   # =================================
   - name: Activate Brake
     from: [orion2.t2_down, orion2.t3_forward, orion2.park_brk_down]
-    to: key:KEY_B
+    to: joy_btn:BTN_TRIGGER_HAPPY15
 
   - name: Toggle Landing Gear
     from: orion2.t3_back
