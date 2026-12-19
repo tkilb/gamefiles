@@ -38,18 +38,47 @@ telemetry_leds:
     equals: "ag"
 
 http_commands:
+  # Orion2 pinkie switch -> idempotent NOXMFD radar state (avn.set), not a toggle.
+  radar_on:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "avn.set", group: "radar", on: true }
+  radar_off:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "avn.set", group: "radar", on: false }
   combat_aa:
     url: http://127.0.0.1:5005/command
-    body: { cmd: "combat-mode.set", group: "aa" }
+    bodies:
+      - { cmd: "combat-mode.set", group: "aa" }
+      - { cmd: "tgt.set", group: "faction", index: 0, on: true }    # FRIENDLY
+      - { cmd: "tgt.set", group: "faction", index: 1, on: true }    # ENEMY
+      - { cmd: "tgt.set", group: "category", index: 0, on: true }   # AIR
+      - { cmd: "tgt.set", group: "category", index: 1, on: true }   # MSL
+      - { cmd: "tgt.set", group: "category", index: 2, on: false }  # GND
+      - { cmd: "tgt.set", group: "category", index: 3, on: false }  # BLD
+      - { cmd: "tgt.set", group: "category", index: 4, on: false }  # SHP
+      - { cmd: "tgt.hud", on: true }
     toggle_field: combatMode
     toggle_when_equals: "aa"
-    toggle_body: { cmd: "combat-mode.set", group: "all" }
+    toggle_bodies:
+      - { cmd: "combat-mode.set", group: "all" }
+      - { cmd: "tgt.hud", on: false }
   combat_ag:
     url: http://127.0.0.1:5005/command
-    body: { cmd: "combat-mode.set", group: "ag" }
+    bodies:
+      - { cmd: "combat-mode.set", group: "ag" }
+      - { cmd: "tgt.set", group: "faction", index: 0, on: true }    # FRIENDLY
+      - { cmd: "tgt.set", group: "faction", index: 1, on: true }    # ENEMY
+      - { cmd: "tgt.set", group: "category", index: 0, on: false }  # AIR
+      - { cmd: "tgt.set", group: "category", index: 1, on: false }  # MSL
+      - { cmd: "tgt.set", group: "category", index: 2, on: true }   # GND
+      - { cmd: "tgt.set", group: "category", index: 3, on: true }   # BLD
+      - { cmd: "tgt.set", group: "category", index: 4, on: true }   # SHP
+      - { cmd: "tgt.hud", on: true }
     toggle_field: combatMode
     toggle_when_equals: "ag"
-    toggle_body: { cmd: "combat-mode.set", group: "all" }
+    toggle_bodies:
+      - { cmd: "combat-mode.set", group: "all" }
+      - { cmd: "tgt.hud", on: false }
 
 # Upper-right CM label strip ("IR Flares" / "Radar ECM") on 3840x1600.
 # Adjust x,y,w,h if your resolution or HUD scale differs.
