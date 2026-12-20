@@ -18,6 +18,11 @@
 #
 # 4. Run alongside CPit:
 #      cpit-hud run --config ~/.config/cpit-hud/nuclear-option.yaml
+#
+# 5. After editing this file (or deploying a new binary) restart ONLY cpit-hud, not the game:
+#      cpith                # alias for ~/.gamefiles/cpit-hud/restart-hud.sh
+#      cpith --install      # build + install ~/Git/cpit-hud first
+#    (CPit profile edits hot-reload by themselves; only this companion needs the restart.)
 
 profile: nuclear-option
 window_relative: true
