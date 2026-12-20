@@ -270,6 +270,8 @@ axis_holds:
   vtol_afcs:
     mode_signals:
       afcs_hold: 0.0              # single push: direct best-effort 0.0 m/s VSI hold
+    monitor_signals:
+      hover_40: 40.0              # `orion2.t4` single press: RADALT Hold at R[40m] AGL
     rate_steps:
       minus_signal: afcs_vsi_down
       plus_signal: afcs_vsi_up

@@ -167,7 +167,7 @@ maps:
 
   - name: Toggle Landing Gear
     from: orion2.t3_back
-    to: key:KEY_G
+    to: joy_btn:BTN_TRIGGER_HAPPY16
 
   - name: Landing Gear Up
     from: orion2.ldg_gear_up
@@ -205,9 +205,9 @@ maps:
     from: orion2.panel_lts_plus
     to: signal:afcs_vsi_up
 
-  - name: Toggle Radar
+  - name: VTOL AFCS RADALT Hold 40m (T4, single press)
     from: orion2.t4
-    to: key:KEY_R
+    to: signal:hover_40
 
   - name: Radar On (Pinkie Forward, NOXMFD)
     from: orion2.p1_forward
