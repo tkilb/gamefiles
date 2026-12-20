@@ -138,7 +138,7 @@ signals:
 state_syncs:
   landing_gear:
     region: { x: 0, y: 0, w: 1, h: 1 }
-    cycle_key: key:KEY_G
+    cycle_key: joy_btn:BTN_TRIGGER_HAPPY16
     tap_ms: 40
     switch_wait_ms: 200
     max_cycles: 1
