@@ -42,6 +42,18 @@ telemetry_leds:
     field: combatMode
     equals: "ag"
 
+# Pinkie switch only emits edges, so NOXMFD's RadarOnOnStart (radar forced on at spawn)
+# leaves the game out of sync when the switch already sits at off. After each new match
+# (radar field appears, or mission clock `t` resets) replay the last-seen switch position.
+telemetry_switches:
+  radar:
+    field: radar
+    restart_field: t
+    signals:
+      radar_on: "true"
+      radar_off: "false"
+    settle_ms: 15000
+
 http_commands:
   # Orion2 pinkie switch -> idempotent NOXMFD radar state (avn.set), not a toggle.
   radar_on:
