@@ -42,13 +42,18 @@ telemetry_leds:
     field: combatMode
     equals: "ag"
 
-# Pinkie switch only emits edges, so NOXMFD's RadarOnOnStart (radar forced on at spawn)
-# leaves the game out of sync when the switch already sits at off. After each new match
-# (radar field appears, or mission clock `t` resets) replay the last-seen switch position.
+# NOXMFD's RadarOnOnStart forces the radar on at spawn. After each spawn (radar field appears,
+# or `playerId` changes) set the radar to wherever the pinkie switch physically sits.
 telemetry_switches:
   radar:
     field: radar
-    restart_field: t
+    restart_field: playerId
+    physical:
+      path: /dev/input/by-id/usb-Winwing_WINWING_Orion_Throttle_Base_II_+_F18_HANDLE_506C6012C406422114E62062-event-joystick
+      keys:
+        290: radar_on     # pinkie forward
+        291: radar_off    # pinkie center
+        292: radar_off    # pinkie back
     signals:
       radar_on: "true"
       radar_off: "false"
