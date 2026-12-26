@@ -1,0 +1,11 @@
+[Unit]
+Description=opentrack head tracking for Nuclear Option (runs only while the game does)
+
+[Service]
+ExecStart=%h/bin/opentrack-nuclear daemon
+Restart=always
+RestartSec=5
+KillMode=process
+
+[Install]
+WantedBy=default.target

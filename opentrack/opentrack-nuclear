@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+# Run opentrack with its Wine (TrackIR) bridge inside Nuclear Option's Proton prefix.
+#
+#   opentrack-nuclear register   one-time: point the prefix's TrackIR registry key at opentrack's NPClient DLL
+#   opentrack-nuclear run        start opentrack (camera exposure applied first)
+#   opentrack-nuclear bridge     with the game RUNNING, start the TrackIR bridge in its Wine session
+#   opentrack-nuclear daemon     long-running watcher (systemd user service) that runs auto per game session
+#   opentrack-nuclear auto       plug-and-play: waits for the game, starts tracking + bridge, cleans up on exit
+#   opentrack-nuclear status     show what is registered / running
+#
+# Nothing here touches the game files, BepInEx, or the CPit profile.
+set -euo pipefail
+
+APPID=2168680
+PROTON_DIR="$HOME/.local/share/Steam/compatibilitytools.d/Proton-CachyOS Latest"
+PREFIX="/mnt/gaming/SteamLibrary/steamapps/compatdata/$APPID/pfx"
+# The game runs in Steam's container and cannot see /usr/libexec; keep a copy under $HOME.
+OT_DIR="$HOME/opentrack-bridge"
+WIN_OT_DIR="Z:${OT_DIR//\//\\}\\"
+
+export WINEPREFIX="$PREFIX"
+export PATH="$PROTON_DIR/files/bin:$PATH"
+# Only the bridge's own wine; do not inherit BepInEx's winhttp override.
+unset WINEDLLOVERRIDES
+
+die() { echo "error: $*" >&2; exit 1; }
+
+[[ -x "$PROTON_DIR/files/bin/wine" ]] || die "wine not found in $PROTON_DIR/files/bin"
+[[ -d "$PREFIX" ]] || die "prefix not found: $PREFIX"
+[[ -f "$OT_DIR/NPClient64.dll" ]] || die "opentrack NPClient64.dll not found in $OT_DIR"
+
+game_running() { pgrep -f 'NuclearOption\.exe' >/dev/null; }
+SELF_PATH="$(readlink -f "$0")"
+
+case "${1:-}" in
+  register)
+    game_running && die "Nuclear Option is running; close it before changing its prefix"
+    wine reg add 'HKCU\Software\NaturalPoint\NaturalLink' /v Path /t REG_SZ /d "$WIN_OT_DIR" /f
+    wine reg query 'HKCU\Software\NaturalPoint\NaturalLink' /v Path
+    echo "registered TrackIR path -> $WIN_OT_DIR"
+    ;;
+  run)
+    shift
+    # Camera: manual short exposure so only the IR LEDs stay bright (resets on replug).
+    # Day/night profile is picked automatically from the clock (override: OT_MODE=day|night).
+    # Tune the values in ~/.config/opentrack-nuclear.conf.
+    DAY_START=8 DAY_END=17
+    DAY_EXPOSURE=6 DAY_GAIN=20 DAY_THRESHOLD=150
+    NIGHT_EXPOSURE=6 NIGHT_GAIN=20 NIGHT_THRESHOLD=150
+    CAM_BRIGHTNESS=-35 CAM_CONTRAST=64 CAM_GAMMA=72 CAM_BACKLIGHT_COMP=0
+    [[ -f "$HOME/.config/opentrack-nuclear.conf" ]] && source "$HOME/.config/opentrack-nuclear.conf"
+    MODE="${OT_MODE:-}"
+    if [[ -z "$MODE" ]]; then
+      H=$((10#$(date +%H)))
+      if (( H >= DAY_START && H < DAY_END )); then MODE=day; else MODE=night; fi
+    fi
+    if [[ "$MODE" == day ]]; then EXP=$DAY_EXPOSURE GAIN=$DAY_GAIN THR=$DAY_THRESHOLD
+    else EXP=$NIGHT_EXPOSURE GAIN=$NIGHT_GAIN THR=$NIGHT_THRESHOLD; fi
+    echo "$(date '+%F %T') profile: $MODE (exposure $EXP, gain $GAIN, threshold $THR)" >> "$HOME/.cache/opentrack-nuclear.log"
+    # Threshold lives in opentrack's ini, which is only read at startup, so patch it first.
+    "$HOME/bin/opentrack-set-threshold" "$HOME/.config/opentrack-2.3/default.ini" "${OT_THRESHOLD:-$THR}" >/dev/null \
+      || echo "warning: could not set threshold" >&2
+    CAM=/dev/video0
+    if [[ -e "$CAM" ]]; then
+      # Toggle auto_exposure 3 -> 1 so the Arducam OV9281 UVC firmware reliably engages manual exposure.
+      v4l2-ctl -d "$CAM" -c auto_exposure=3 >/dev/null 2>&1 || true
+      v4l2-ctl -d "$CAM" \
+        -c auto_exposure=1 \
+        -c exposure_time_absolute="${OT_EXPOSURE:-$EXP}" \
+        -c gain="${OT_GAIN:-$GAIN}" \
+        -c brightness="$CAM_BRIGHTNESS" \
+        -c contrast="$CAM_CONTRAST" \
+        -c gamma="$CAM_GAMMA" \
+        -c backlight_compensation="$CAM_BACKLIGHT_COMP" \
+        || echo "warning: could not set camera exposure" >&2
+    fi
+    exec opentrack "$@"
+    ;;
+  bridge)
+    # Start the TrackIR bridge in the RUNNING game's Wine session (launch the game first).
+    # Uses plain wine + Proton's environment. Do NOT use `proton run`: it rewrites the
+    # prefix (DLLs, registry) and froze the game.
+    game_running || die "Nuclear Option is not running; launch it first"
+    ENVF="$OT_DIR/proton.env"
+    [[ -f "$ENVF" ]] || die "missing $ENVF"
+    while IFS= read -r kv; do [[ "$kv" == *=* ]] && export "$kv"; done < "$ENVF"
+    export OTR_WINE_PROTO=3 WINEDEBUG=-all
+    # The bridge registers "<cwd>/../libexec/opentrack/" as the TrackIR DLL location, and the
+    # game (inside Steam's container) can only see $HOME, so mirror opentrack's bin/ + libexec/ layout.
+    cd "$OT_DIR/bin"
+    exec "$PROTON_DIR/files/bin/wine" "$OT_DIR/opentrack-wrapper-wine.exe.so"
+    ;;
+  daemon)
+    # Long-running watcher (systemd user service): idle until the game appears, run one `auto`
+    # session for it (opentrack runs headless and only while the game does), repeat forever.
+    LOG="$HOME/.cache/opentrack-nuclear.log"; mkdir -p "$(dirname "$LOG")"
+    echo "$(date '+%F %T') daemon: watching for the game" >> "$LOG"
+    while true; do
+      until pgrep -f '^S:.steamapps.common.Nuclear Option.NuclearOption\.exe' >/dev/null; do sleep 3; done
+      sleep 12   # let Proton finish launching before tracking starts (a live tracker blocks launch)
+      "$SELF_PATH" auto
+      sleep 5
+    done
+    ;;
+  auto)
+    # Plug-and-play supervisor: start it with the game (or by hand) and do nothing else.
+    #  - opentrack is started if needed, with tracking OFF until the game is up (a running tracker
+    #    holds the prefix and would block Proton's launch);
+    #  - once the game process exists, tracking is switched on and the bridge is (re)started
+    #    whenever it is missing (every opentrack Stop/Start kills it);
+    #  - when the game exits, the bridge is killed and tracking stopped (otherwise Proton waits
+    #    for the bridge forever and Steam keeps showing the game as running).
+    SELF="$(readlink -f "$0")"
+    OT=com.github.opentrack
+    LOG="$HOME/.cache/opentrack-nuclear.log"; mkdir -p "$(dirname "$LOG")"
+    log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
+    otcall() { busctl --user call "$OT" /com/github/opentrack "$OT" "$1" >/dev/null 2>&1 || true; }
+    tracker_running() { [[ "$(busctl --user get-property "$OT" /com/github/opentrack "$OT" IsTrackerRunning 2>/dev/null)" == *true* ]]; }
+    real_game() { pgrep -f '^S:.steamapps.common.Nuclear Option.NuclearOption\.exe' >/dev/null; }
+    bridge_up() { pgrep -f 'opentrack-bridge.opentrack-wrapper' >/dev/null; }
+    log "auto: started (pid $$)"
+    trap 'log "auto: signal -> stopping tracker and bridge"; otcall StopTracker; pkill -f "opentrack-bridge.opentrack-wrapper" || true; sleep 2; pkill -TERM -x opentrack || true; exit 0' TERM INT HUP
+    if ! pgrep -x opentrack >/dev/null; then
+      log "starting opentrack"
+      (QT_QPA_PLATFORM=offscreen setsid nohup "$SELF" run >/dev/null 2>&1 &)
+      for _ in $(seq 1 30); do busctl --user status "$OT" >/dev/null 2>&1 && break; sleep 1; done
+    fi
+    if ! real_game; then
+      if tracker_running; then log "tracker was on before launch -> stopping it"; otcall StopTracker; fi
+      for _ in $(seq 1 900); do real_game && break; sleep 1; done
+      real_game || { log "game never started; giving up"; exit 0; }
+      log "game process found; letting it load"; sleep 12
+    fi
+    tracker_running || { log "starting tracker"; otcall StartTracker; sleep 3; }
+    miss=0
+    while true; do
+      if real_game; then
+        miss=0
+        if tracker_running && ! bridge_up; then
+          log "starting bridge"
+          (setsid nohup "$SELF" bridge >>"$LOG" 2>&1 &)
+          sleep 5
+        fi
+      else
+        miss=$((miss+1)); [[ $miss -ge 3 ]] && break
+      fi
+      sleep 2
+    done
+    log "game gone -> stopping tracker and bridge"
+    otcall StopTracker
+    pkill -f 'opentrack-bridge.opentrack-wrapper' || true
+    sleep 2; log "quitting opentrack"; pkill -TERM -x opentrack || true
+    exit 0
+    ;;
+  status)
+    wine reg query 'HKCU\Software\NaturalPoint\NaturalLink' /v Path 2>&1 || true
+    game_running && echo "game: running" || echo "game: not running"
+    pgrep -a opentrack || echo "opentrack: not running"
+    ;;
+  *)
+    sed -n '2,8p' "$0"
+    exit 2
+    ;;
+esac

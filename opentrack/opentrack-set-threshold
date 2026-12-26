@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Set Point Tracker's threshold slider value in an opentrack ini (opentrack must not be running)."""
+import re, struct, sys
+
+path, value = sys.argv[1], float(sys.argv[2])
+
+def decode(s):
+    out, i = bytearray(), 0
+    while i < len(s):
+        if s[i] == '\\':
+            if s[i+1] == 'x':
+                j = i + 2
+                while j < len(s) and j < i + 4 and s[j] in '0123456789abcdefABCDEF': j += 1
+                out.append(int(s[i+2:j], 16)); i = j
+            elif s[i+1] == '0': out.append(0); i += 2
+            elif s[i+1] == '\\': out.append(92); i += 2
+            else: raise SystemExit("unhandled escape in ini")
+        else:
+            out.append(ord(s[i])); i += 1
+    return bytes(out)
+
+def encode(b):
+    s = ''
+    for c in b:
+        if c == 0: s += '\\0'
+        elif c == 92: s += '\\\\'
+        elif 32 <= c < 127: s += chr(c)
+        else: s += '\\x%02x' % c
+    return s
+
+text = open(path, encoding='latin-1').read()
+m = re.search(r'^(threshold-slider=)(@Variant\()(.*)\)$', text, re.M)
+if not m: raise SystemExit("threshold-slider not found")
+raw = decode(m.group(3))
+if encode(raw) != m.group(3): raise SystemExit("round-trip mismatch; refusing to edit")
+marker = b'slider_value\0'
+k = raw.index(marker) + len(marker)
+cur = struct.unpack('>d', raw[k:k+8])[0]
+raw = raw[:k] + struct.pack('>d', value) + raw[k+8:]
+text = text[:m.start()] + m.group(1) + m.group(2) + encode(raw) + ')' + text[m.end():]
+open(path, 'w', encoding='latin-1').write(text)
+print(f"threshold {cur:g} -> {value:g}")
