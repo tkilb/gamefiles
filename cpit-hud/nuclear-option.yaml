@@ -51,15 +51,35 @@ telemetry_switches:
     physical:
       path: /dev/input/by-id/usb-Winwing_WINWING_Orion_Throttle_Base_II_+_F18_HANDLE_506C6012C406422114E62062-event-joystick
       keys:
-        290: radar_on     # pinkie forward
-        291: radar_off    # pinkie center
-        292: radar_off    # pinkie back
+        290: radar_on # pinkie forward
+        291: radar_off # pinkie center
+        292: radar_off # pinkie back
     signals:
       radar_on: "true"
       radar_off: "false"
     settle_ms: 15000
+  landing_gear:
+    field: gear
+    restart_field: playerId
+    physical:
+      path: /dev/input/by-id/usb-Winwing_WINWING_Orion_Throttle_Base_II_+_F18_HANDLE_506C6012C406422114E62062-event-joystick
+      keys:
+        728: gear_up # ldg_gear_up
+        729: gear_down # ldg_gear_down
+    signals:
+      gear_up: "up"
+      gear_down: "down"
+    settle_ms: 0 # continuous: keep trying until airborne if switch is up on the runway
+    retry_ms: 2000
 
 http_commands:
+  # Orion2 landing gear switch -> idempotent NOXMFD gear state (gear.set), not a toggle.
+  gear_up:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "gear.set", group: "up" }
+  gear_down:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "gear.set", group: "down" }
   # Orion2 pinkie switch -> idempotent NOXMFD radar state (avn.set), not a toggle.
   radar_on:
     url: http://127.0.0.1:5005/command
@@ -71,13 +91,13 @@ http_commands:
     url: http://127.0.0.1:5005/command
     bodies:
       - { cmd: "combat-mode.set", group: "aa" }
-      - { cmd: "tgt.set", group: "faction", index: 0, on: true }    # FRIENDLY
-      - { cmd: "tgt.set", group: "faction", index: 1, on: true }    # ENEMY
-      - { cmd: "tgt.set", group: "category", index: 0, on: true }   # AIR
-      - { cmd: "tgt.set", group: "category", index: 1, on: true }   # MSL
-      - { cmd: "tgt.set", group: "category", index: 2, on: false }  # GND
-      - { cmd: "tgt.set", group: "category", index: 3, on: false }  # BLD
-      - { cmd: "tgt.set", group: "category", index: 4, on: false }  # SHP
+      - { cmd: "tgt.set", group: "faction", index: 0, on: true } # FRIENDLY
+      - { cmd: "tgt.set", group: "faction", index: 1, on: true } # ENEMY
+      - { cmd: "tgt.set", group: "category", index: 0, on: true } # AIR
+      - { cmd: "tgt.set", group: "category", index: 1, on: true } # MSL
+      - { cmd: "tgt.set", group: "category", index: 2, on: false } # GND
+      - { cmd: "tgt.set", group: "category", index: 3, on: false } # BLD
+      - { cmd: "tgt.set", group: "category", index: 4, on: false } # SHP
       - { cmd: "tgt.hud", on: true }
     toggle_field: combatMode
     toggle_when_equals: "aa"
@@ -88,19 +108,25 @@ http_commands:
     url: http://127.0.0.1:5005/command
     bodies:
       - { cmd: "combat-mode.set", group: "ag" }
-      - { cmd: "tgt.set", group: "faction", index: 0, on: true }    # FRIENDLY
-      - { cmd: "tgt.set", group: "faction", index: 1, on: true }    # ENEMY
-      - { cmd: "tgt.set", group: "category", index: 0, on: false }  # AIR
-      - { cmd: "tgt.set", group: "category", index: 1, on: false }  # MSL
-      - { cmd: "tgt.set", group: "category", index: 2, on: true }   # GND
-      - { cmd: "tgt.set", group: "category", index: 3, on: true }   # BLD
-      - { cmd: "tgt.set", group: "category", index: 4, on: true }   # SHP
+      - { cmd: "tgt.set", group: "faction", index: 0, on: true } # FRIENDLY
+      - { cmd: "tgt.set", group: "faction", index: 1, on: true } # ENEMY
+      - { cmd: "tgt.set", group: "category", index: 0, on: false } # AIR
+      - { cmd: "tgt.set", group: "category", index: 1, on: false } # MSL
+      - { cmd: "tgt.set", group: "category", index: 2, on: true } # GND
+      - { cmd: "tgt.set", group: "category", index: 3, on: true } # BLD
+      - { cmd: "tgt.set", group: "category", index: 4, on: true } # SHP
       - { cmd: "tgt.hud", on: true }
     toggle_field: combatMode
     toggle_when_equals: "ag"
     toggle_bodies:
       - { cmd: "combat-mode.set", group: "all" }
       - { cmd: "tgt.hud", on: false }
+  lnd_toggle:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "lnd.toggle" }
+  lnd_clear:
+    url: http://127.0.0.1:5005/command
+    body: { cmd: "lnd.clear" }
 
 # Upper-right CM label strip ("IR Flares" / "Radar ECM") on 3840x1600.
 # Adjust x,y,w,h if your resolution or HUD scale differs.
@@ -142,7 +168,7 @@ signals:
       state: ir_flares
       ready_field: ewKJ
       ready_max_field: ewKJMax
-      ready_region:               # very rightmost 4px tip of the capacitor bar (3840x1600)
+      ready_region: # very rightmost 4px tip of the capacitor bar (3840x1600)
         x: 3835
         y: 168
         w: 4
@@ -152,69 +178,47 @@ signals:
       confirm_checks: 3
       max_wait_ms: 30000
 
-state_syncs:
-  landing_gear:
-    region: { x: 0, y: 0, w: 1, h: 1 }
-    cycle_key: joy_btn:BTN_TRIGGER_HAPPY16
-    tap_ms: 40
-    switch_wait_ms: 200
-    max_cycles: 1
-    state_field: gear
-    state_values:
-      gear_down: "down"
-      gear_up: "up"
-    reconcile:
-      poll_ms: 2000
-      cooldown_ms: 2500
-    signals:
-      gear_down:
-        want_state: gear_down
-        deploy_on_hold: false
-      gear_up:
-        want_state: gear_up
-        deploy_on_hold: false
-
 axis_holds:
   sea_skimmer:
     signal: sea_skimmer
     axis: joy_axis:ABS_Y
-    invert: true                  # positive ABS_Y pitches nose down in Nuclear Option
+    invert: true # positive ABS_Y pitches nose down in Nuclear Option
     value_field: world.y
     rate_field: att.vs
-    value_region:                 # digital altimeter ASL (e.g. `17m`, `4.3m`)
+    value_region: # digital altimeter ASL (e.g. `17m`, `4.3m`)
       x: 2204
       y: 743
       w: 145
       h: 28
-    value_strip_suffix: 1         # strip trailing `m`
-    rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
+    value_strip_suffix: 1 # strip trailing `m`
+    rate_region: # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
       x: 2204
       y: 709
       w: 160
       h: 28
-    rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
+    rate_strip_suffix: 3 # strip trailing `m`, `/`, `s`
     mask:
       min_green: 185
       green_dominance: 10
     search_y_margin: 220
     glyphs_dir: templates/digits
     min_glyph_score: 0.50
-    target: 15.0                  # default cruise skim 15m ASL
-    alt_target: 6.0               # deep skim 6m ASL (toggled via hdg_push)
+    target: 15.0 # default cruise skim 15m ASL
+    alt_target: 6.0 # deep skim 6m ASL (toggled via hdg_push)
     alt_target_signal: sea_skimmer_alt
     disarm_signals: [stick_override]
     arm_min: 2.0
-    arm_max: 200.0                # only allowed to arm at <= 200m
+    arm_max: 200.0 # only allowed to arm at <= 200m
     disarm_above: 250.0
-    flare_gain: 0.25              # proportional flare into 10m
-    max_neg_rate: 12.0            # max descent rate (m/s)
-    max_pos_rate: 18.0            # stronger climb recovery if below 10m
+    flare_gain: 0.25 # proportional flare into 10m
+    max_neg_rate: 12.0 # max descent rate (m/s)
+    max_pos_rate: 18.0 # stronger climb recovery if below 10m
     kp: 0.030
     ki: 0.008
-    min_output: -0.15             # hard nose-down stick clamp
-    max_output: 0.25              # nose-up recovery stick clamp
+    min_output: -0.15 # hard nose-down stick clamp
+    max_output: 0.25 # nose-up recovery stick clamp
     poll_hz: 20
-    ttl_ms: 250                   # CPit deadman timeout
+    ttl_ms: 250 # CPit deadman timeout
     max_value_jump: 25.0
     max_bad_frames: 12
     rearm_on_occlusion: true
@@ -225,18 +229,18 @@ axis_holds:
     invert: true
     value_field: world.y
     rate_field: att.vs
-    value_region:                 # digital altimeter ASL (wider for 4-5 digit altitudes)
+    value_region: # digital altimeter ASL (wider for 4-5 digit altitudes)
       x: 2204
       y: 743
       w: 145
       h: 28
-    value_strip_suffix: 1         # strip trailing `m`
-    rate_region:                  # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
+    value_strip_suffix: 1 # strip trailing `m`
+    rate_region: # VSI readout (e.g. `+1.0m/s`, `-12m/s`)
       x: 2204
       y: 709
       w: 160
       h: 28
-    rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
+    rate_strip_suffix: 3 # strip trailing `m`, `/`, `s`
     mask:
       min_green: 185
       green_dominance: 10
@@ -291,33 +295,33 @@ axis_holds:
   # ===========================================================================
   vtol_afcs:
     mode_signals:
-      afcs_hold: 0.0              # single push: direct best-effort 0.0 m/s VSI hold
+      afcs_hold: 0.0 # single push: direct best-effort 0.0 m/s VSI hold
     monitor_signals:
-      hover_40: 40.0              # `orion2.t4` single press: RADALT Hold at R[40m] AGL
+      hover_40: 40.0 # `orion2.t4` single press: RADALT Hold at R[40m] AGL
     rate_steps:
       minus_signal: afcs_vsi_down
       plus_signal: afcs_vsi_up
-      steps: [-4.0, -2.0, -1.0, 0.0, 2.0, 4.0, 6.0]
+      steps: [-8.0, -6.0, -4.0, -2.0, -1.0, 0.0, 2.0, 4.0, 6.0]
     double_tap:
-      signal: afcs_hold           # double push within 600ms: RADALT Hold at R[40m] AGL
+      signal: afcs_hold # double push within 600ms: RADALT Hold at R[40m] AGL
       window_ms: 600
       monitor_target: 40.0
     axis: joy_axis:ABS_THROTTLE
-    invert: false                 # positive ABS_THROTTLE increases thrust/climb
+    invert: false # positive ABS_THROTTLE increases thrust/climb
     value_field: world.y
     rate_field: att.vs
-    value_region:                 # digital altimeter ASL (latched on `latch` hover mode)
+    value_region: # digital altimeter ASL (latched on `latch` hover mode)
       x: 2204
       y: 743
       w: 145
       h: 28
-    value_strip_suffix: 1         # strip trailing `m`
-    rate_region:                  # VSI readout (inner loop + direct -2/+2 m/s modes)
+    value_strip_suffix: 1 # strip trailing `m`
+    rate_region: # VSI readout (inner loop + direct -2/+2 m/s modes)
       x: 2204
       y: 709
       w: 160
       h: 28
-    rate_strip_suffix: 3          # strip trailing `m`, `/`, `s`
+    rate_strip_suffix: 3 # strip trailing `m`, `/`, `s`
     mask:
       min_green: 185
       green_dominance: 10
@@ -326,31 +330,33 @@ axis_holds:
     min_glyph_score: 0.50
     arm_min: -5.0
     arm_max: 20000.0
-    disarm_axis_delta: 0.10       # >= 5% physical throttle move hard-disarms (no auto-rearm)
-    hold_below:                   # latch throttle to 0% idle if radar alt R[<=2.0m]
+    disarm_axis_delta: 0.10 # >= 5% physical throttle move hard-disarms (no auto-rearm)
+    hold_below: # latch throttle to 0% idle if radar alt R[<=2.0m]
       field: agl
       region:
         x: 2204
         y: 779
         w: 155
         h: 30
-      strip_prefix: 2             # strip leading `R`, `[`
-      strip_suffix: 2             # strip trailing `m`, `]`
+      strip_prefix: 2 # strip leading `R`, `[`
+      strip_suffix: 2 # strip trailing `m`, `]`
       threshold: 2.0
-      hold_ms: 150                # ~3 frames (0.15s) to filter single-frame OCR glitches
+      hold_ms: 150 # ~3 frames (0.15s) to filter single-frame OCR glitches
       latch_axis_value: -1.0
-      min_floor: 40.0             # keep >= R[40m] over rising terrain when hover engaged >= 40m
-    flare_gain: 0.30              # smooth altitude flare without exciting turbine lag
-    max_neg_rate: 2.5             # gentle settle when above latched ASL
-    max_pos_rate: 10.0            # aggressive climb recovery when below latched ASL
-    kp: 0.085                     # snappy immediate catch without heavy integral windup
-    ki: 0.008                     # slow trim integral (prevents dive-recovery windup bobbing)
-    kd: 0.045                     # vertical acceleration damping (kills overshoot before crossing 0 m/s)
-    min_output: -2.00             # full 0%..=100% authority (auto-bounded to [-1-base, +1-base])
+      min_floor: 40.0 # keep >= R[40m] over rising terrain when hover engaged >= 40m
+    flare_gain: 0.30 # smooth altitude flare without exciting turbine lag
+    max_neg_rate: 2.5 # gentle settle when above latched ASL
+    max_pos_rate: 10.0 # aggressive climb recovery when below latched ASL
+    kp: 0.085 # snappy immediate catch without heavy integral windup
+    ki: 0.025 # trim steady forward-flight sag without aggressive dive-recovery windup
+    kd: 0.045 # vertical acceleration damping (kills overshoot before crossing 0 m/s)
+    min_output: -2.00 # full 0%..=100% authority (auto-bounded to [-1-base, +1-base])
     max_output: 2.00
-    poll_hz: 10                   # 10 Hz single union-capture (4x fewer screencopy calls)
+    poll_hz: 10 # 10 Hz single union-capture (4x fewer screencopy calls)
     ttl_ms: 500
     max_value_jump: 40.0
-    max_bad_frames: 20            # 2.0s at 10 Hz
-    rearm_on_occlusion: true      # auto-rearm after panning view; 5% throttle move still hard-disarms
-    failsafe_axis_value: 0.80     # crash-safety: hold 90% throttle (+0.80) on OCR/arm failure until recovery or >=5% manual throttle move
+    max_bad_frames: 20 # 2.0s at 10 Hz
+    rearm_on_occlusion: true # auto-rearm after panning view; 5% throttle move still hard-disarms
+    failsafe_axis_value: 0.80 # crash-safety: hold 90% throttle (+0.80) on OCR/arm failure until recovery or >=5% manual throttle move
+    status_url: http://127.0.0.1:5005/command
+    status_cmd: lnd.afcs

@@ -45,6 +45,7 @@ aliases:
   hat2r: BTN_BASE6
   hat2d: KEY(300) # 0x12c
   hat2l: KEY(301) # 0x12d
+  hat2c: KEY(302)
 
   # Base F1-F3 buttons
   f1: BTN_TRIGGER_HAPPY11

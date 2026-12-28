@@ -127,6 +127,10 @@ maps:
     from: vkb_right.t2b
     to: key:KEY_BACKSPACE
 
+  - name: Clear Landing Target (NOXMFD)
+    from: vkb_right.t2b
+    to: signal:lnd_clear
+
   - name: Center Head Tracking (opentrack F12)
     from: orion2.p2
     to: key:KEY_F12
@@ -162,6 +166,10 @@ maps:
     from: orion2.a_g
     to: signal:combat_ag
 
+  - name: Landing Target Toggle (NOXMFD)
+    from: vkb_right.hat2c
+    to: signal:lnd_toggle
+
   # =================================
   # 3. AIRCRAFT SYSTEMS
   # =================================
@@ -170,7 +178,7 @@ maps:
     to: joy_btn:BTN_TRIGGER_HAPPY15
 
   - name: Landing Gear Up
-    note: cpit-hud taps joy_btn:BTN_TRIGGER_HAPPY16
+    note: cpit-hud sends NOXMFD gear.set
     from: orion2.ldg_gear_up
     to: signal:gear_up
 
@@ -282,7 +290,7 @@ maps:
 
   - name: Center View
     from: [vkb_right.hat0c, vkb_right.p1]
-    to: key:KEY_KP5
+    to: [key:KEY_KP5]
 
   - name: Toggle Tactical Map
     from: orion2.i_push
